@@ -1093,7 +1093,7 @@ any nibbles equal to 0 are ignored // tab_w values are mapped to 4..64
 - Fixed: Resuming a cancelled download in splore causes crash
 - Fixed: Controller attributes in log.txt always shown as -1
   
-#### v0.1.8
+### v0.1.8
 
 - Added: 60fps support
 - Added: Music exporter
