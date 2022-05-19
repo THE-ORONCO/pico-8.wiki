@@ -1,5 +1,3 @@
-# Exporters / Importers
-
 The EXPORT command can be used to generate png, wav files and stand-alone html and native binary cartridge applications. The output format is inferred from the filename extension (e.g. .png).
 
 You are free to distribute and use exported cartridges and data as you please, provided  that you have permission from the cartridge author and contributors.
