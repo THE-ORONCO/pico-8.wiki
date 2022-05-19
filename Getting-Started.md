@@ -100,7 +100,7 @@ A small collection of BBS carts can also be installed to /GAMES with:
 > INSTALL_GAMES
 ```
 
-### File System
+## File System
 
 These commands can be used to manage files and directories (folders):
 
@@ -289,7 +289,7 @@ The gif format can not match 30fps exactly, so PICO-8 instead uses the closest m
 
 If you have trouble saving to the desktop, try configuring an alternative desktop path in config.txt
 
-### Sharing Cartridges
+## Sharing Cartridges
 
 There are three ways to share carts made in PICO-8:
 
