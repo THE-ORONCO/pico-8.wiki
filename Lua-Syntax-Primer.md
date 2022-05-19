@@ -34,7 +34,7 @@ Hexadecimal notation with optional fractional parts can be used:
 ```
 
 Numbers written in decimal are rounded to the closest fixed point value. To see the 32-bit
-hexadecimal representation, use PRINT(TOSTR(VAL,TRUE)):
+hexadecimal representation, use PRINT(TOSTR(VAL, TRUE)):
 
 ```lua
 ?TOSTR(-32768,TRUE)      -- 0x8000.0000 
@@ -105,7 +105,7 @@ PRINT(Y)          -- 0
 
 ## Tables
 
-In Lua, tables are a collection of key-value pairs where the key and value types can both  be mixed. They can be used as arrays by indexing them with integers.
+In Lua, tables are a collection of key-value pairs where the key and value types can both be mixed. They can be used as arrays by indexing them with integers.
 
 ```lua
 A={} -- CREATE AN EMPTY TABLE
@@ -127,7 +127,7 @@ But if you prefer 0-based arrays, just write something the zeroth slot:
 A = {[0]=10,11,12,13,14}
 ```
 
-Tables with 1-based integer indexes are special though. The length of such an array can be found with the # operator, and PICO-8 uses such arrays to implement ADD, DEL, DELI, ALL and FOREACH functions.
+Tables with 1-based integer indexes are special though. The length of such an array can be found with the # operator, and PICO-8 uses such arrays to implement ADD, DEL, DELI, ALL and `FOREACH` functions.
 
 ```lua
 PRINT(#A)   -- 4
@@ -161,17 +161,17 @@ Is equivalent to:
 IF NOT B THEN I=1 J=2 END
 ```
 
-Note that brackets around the short-hand condition are required.
+Note that brackets around the shorthand condition are required.
 
 ### Assignment operators
 
-Shorthand assignment operators can also be used if the whole statement is on one line. They can be constructed by appending a '=' to any binary operator, including arithmetic (+=, -= ..), bitwise (&=, |= ..) or the string concatenation operator (..=)
+Shorthand assignment operators can also be used if the whole statement is on one line. They can be constructed by appending a '=' to any binary operator, including arithmetic (+=, -= …), bitwise (&=, |= …) or the string concatenation operator (…=)
 
 ```lua
 A += 2   -- EQUIVALENT TO: A = A + 2
 ```
 
-note that the LHS appears twice, so for TBL[FN()]+=1, FN() will be called twice.
+Note that the LHS appears twice, so for TBL[FN()]+=1, FN() will be called twice.
 
 ### != operator
 
