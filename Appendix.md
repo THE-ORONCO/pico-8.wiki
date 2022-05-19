@@ -1,5 +1,3 @@
-# Appendix
-
 ## Appendix A: P8SCII Control Codes
 
 When printed with @PRINT(), some characters have a special meaning that can be used to alter things like the cursor position and text rendering style. Control characters in PICO-8 are CHR(0)..CHR(15) and can be written as an escaped sequence ("\n" for newline etc.)
