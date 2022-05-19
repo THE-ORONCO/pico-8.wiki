@@ -17,7 +17,7 @@
   - [Memory](API-Memory)
   - [Math](API-Math)
   - [Custom Menu Items](API-Custom-Menu-Items)
-  - [Strings and Type Conversions](API-Strings-andType-Conversions)
+  - [Strings and Type Conversions](API-Strings-and-Type-Conversions)
   - [Cartrige Data](API-Cartridge-Data)
   - [GPIO](API-GPIO)
   - [Mouse and Keyboard Input](API-Mouse-and-Keyboard-Input)
