@@ -3,9 +3,10 @@ executed. It is possible to provide your own main loop manually, but typically P
 use 3 special functions that, if defined by the author, are called during program execution:
 
 | function  |   description |
-| _UPDATE() | Called once per update at 30fps.  |
-|_DRAW()   | Called once per visible frame.    |
-| _INIT()   | Called once on program startup.   |
+| ---       | ---           |
+| \_UPDATE()| Called once per update at 30fps.  |
+| \_DRAW()  | Called once per visible frame.    |
+| \_INIT()  | Called once on program startup.   |
 
 A simple program that uses all three might look this:
 
@@ -33,7 +34,7 @@ run at 15fps and call_UPDATE() twice per visible frame to compensate.
 
 ### \_UPDATE60()
 
-When \_UPDATE60() Is defined instead of _UPDATE(), PICO-8 will run in 60fps mode:
+When \_UPDATE60() Is defined instead of \_UPDATE(), PICO-8 will run in 60fps mode:
 
 Both \_UPDATE60() and _DRAW() are called at 60fps\
 half the PICO-8 CPU is available per frame before dropping down to 30fps.
@@ -42,7 +43,7 @@ Note that not all host machines are capable of running at 60fps. Older machines,
 
 ## \#INCLUDE
 
-Source code can be injected into a program at cartridge boot (but not during runtime), using "#INCLUDE FILENAME", where FILENAME is either a plaintext file (containing Lua code), a tab from another cartridge, or all tabs from another cartridge:
+Source code can be injected into a program at cartridge boot (but not during runtime), using "\#INCLUDE FILENAME", where FILENAME is either a plaintext file (containing Lua code), a tab from another cartridge, or all tabs from another cartridge:
 
 ```lua
 #INCLUDE SOMECODE.LUA
