@@ -21,4 +21,4 @@
   - [Cartrige Data](./API/Cartridge-Data)
   - [GPIO](./API/GPIO)
   - [Mouse and Keyboard Input](./Api/Mouse-and-Keyboard-Input)
-  - [Additional Lua Features](./Api/Additional-Lua-Features)
+  - [Additional Lua Features](Api/Additional-Lua-Features)

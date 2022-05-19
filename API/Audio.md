@@ -28,7 +28,7 @@ SFX(-2)   --  RELEASE LOOPING ON ALL CHANNELS
 
 ## MUSIC(N, [FADE_LEN], [CHANNEL_MASK])
 
-Play music starting from pattern N (0..63)
+Play music starting from pattern N (0…63)
 N -1 to stop music
 
 FADE_LEN is in ms (default: 0). So to fade pattern 0 in over 1 second:
