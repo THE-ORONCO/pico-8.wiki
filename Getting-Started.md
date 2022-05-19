@@ -145,7 +145,7 @@ Cartridge files can also be dragged and dropped into PICO-8's window to load the
 
 Once a cartridge has been loaded or saved, it can also be quick-saved with CTRL-S
 
-#### Saving .p8.png carts with a text label and preview image
+### Saving .p8.png carts with a text label and preview image
 
 To generate a label image saved with the cart, run the program first and press CTRL-7 to
 grab whatever is on the screen. The first two lines of the program starting with '--' are
