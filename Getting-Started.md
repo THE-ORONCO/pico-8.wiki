@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Keys
 
 | keys      |   function                        |
