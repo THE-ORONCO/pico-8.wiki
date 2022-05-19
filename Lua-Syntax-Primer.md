@@ -1,3 +1,5 @@
+# Lua Syntax Primer
+
 PICO-8 programs are written using Lua syntax, but do not use the standard Lua library. The
 following is a brief summary of essential Lua syntax.
 
