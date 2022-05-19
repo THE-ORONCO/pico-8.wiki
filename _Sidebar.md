@@ -1,1 +1,7 @@
-- [f](Home)
+- [Home](Home)
+- [Getting Started](Getting Started)
+- [Editing Tools](Editing Tools)
+- [Exporters Importers](Exporters Importers)
+- [Lua Syntax Primer](Lua Syntax Primer)
+- [PICO 8 Program Structure](PICO 8 Program Structure)
+- [Appendix](Appendix)
