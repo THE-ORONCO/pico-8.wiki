@@ -59,7 +59,7 @@ Click and drag on the sprite to plot pixels, or use RMB to select the colour und
 
 Click to stamp whatever is in the copy buffer. Hold CTRL to treat colour 0 (black) as transparent.
 
-#### Select Tool (shortcut: SHIFT or S)
+### Select Tool (shortcut: SHIFT or S)
 
 Click and drag to create a rectangular selection. To remove the selection, press ENTER or click anywhere.
 
