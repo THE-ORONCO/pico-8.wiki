@@ -1,5 +1,3 @@
-# PICO-8 Program Structure
-
 When a PICO-8 programs runs, all of the code from tabs is concatenated (from left to right) and
 executed. It is possible to provide your own main loop manually, but typically PICO-8 programs
 use 3 special functions that, if defined by the author, are called during program execution:
