@@ -6,7 +6,7 @@ PICO-8 has 3 types of memory:
 2. Cart ROM (32k): same layout as base ram until 0x4300
 3. Lua RAM (2MB): compiled program + variables
 
-Technical note: While using the editor, the data being modified is in cart ROM, but API functions such as [SPR()](API-Graphics.md#sprn-x-y-w-h-flipx-flipy) and [SFX()](API-Audio.md#sfxn-channel-offset-length) only operate on base ram. PICO-8 automatically copies cart ROM to base ram (i.e. calls [RELOAD()](#reloaddest_addr-source_addr-len-filename)) in 3 cases:
+Technical note: While using the editor, the data being modified is in cart ROM, but API functions such as [SPR()](API-Graphics#sprn-x-y-w-h-flipx-flipy) and [SFX()](API-Audio#sfxn-channel-offset-length) only operate on base ram. PICO-8 automatically copies cart ROM to base ram (i.e. calls [RELOAD()](#reloaddest_addr-source_addr-len-filename)) in 3 cases:
 
 1. When a cartridge is loaded
 2. When a cartridge is run
@@ -31,7 +31,7 @@ Technical note: While using the editor, the data being modified is in cart ROM, 
 | 0X6000    | SCREEN (8K)|
 | 0x8000    | USER DATA|
 
-User data has no particular meaning and can be used for anything via [MEMCPY()](#memcpydest_addr-source_addr-len), [PEEK()](#peekaddr-n) and [POKE()](#pokeaddr-val1-val2). Persistent cart data is mapped to 0x5e00…0x5eff but only stored if [CARTDATA()](API-Cartridge-Data.md#cartdataid) has been called. Colour format (GFX/screen) is 2 pixels per byte: low bits encode the left pixel of each pair. Map format is one byte per cell, where each byte normally encodes a sprite index.
+User data has no particular meaning and can be used for anything via [MEMCPY()](#memcpydest_addr-source_addr-len), [PEEK()](#peekaddr-n) and [POKE()](#pokeaddr-val1-val2). Persistent cart data is mapped to 0x5e00…0x5eff but only stored if [CARTDATA()](API-Cartridge-Data#cartdataid) has been called. Colour format (GFX/screen) is 2 pixels per byte: low bits encode the left pixel of each pair. Map format is one byte per cell, where each byte normally encodes a sprite index.
 
 ## Remapping Graphics and Map Data
 
@@ -102,7 +102,7 @@ CSTORE() is equivalent to CSTORE(0, 0, 0x4300)
 
 The code section (>= 0x4300) is protected and can not be written to.
 
-If FILENAME is specified, the data is written directly to that cartridge on disk. Up to 64 cartridges can be written in one session. See [Cartridge Data](API-Cartridge-Data.md#cartdataid) for more information.
+If FILENAME is specified, the data is written directly to that cartridge on disk. Up to 64 cartridges can be written in one session. See [Cartridge Data](API-Cartridge-Data#cartdataid) for more information.
 
 ## MEMSET(DEST_ADDR, VAL, LEN)
 

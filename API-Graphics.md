@@ -4,7 +4,7 @@ PICO-8 has a fixed capacity of 128 8x8 sprites, plus another 128 that overlap wi
 
 All of PICO-8's drawing operations are subject to the current draw state. The draw state includes a camera position (for adding an offset to all coordinates), palette mapping (for recolouring sprites), clipping rectangle, a drawing colour, and a fill pattern.
 
-The draw state is reset each time a program is run, or by calling [RESET()](API-System.md#reset).
+The draw state is reset each time a program is run, or by calling [RESET()](API-System#reset).
 
 Colour indexes:
 
@@ -61,7 +61,7 @@ F is the flag index 0…7.
 
 VAL is TRUE or FALSE.
 
-The initial state of flags 0…7 are settable in the sprite editor, so can be used to create custom sprite attributes. It is also possible to draw only a subset of map tiles by providing a mask in [MAP()](API-Map.md#map).
+The initial state of flags 0…7 are settable in the sprite editor, so can be used to create custom sprite attributes. It is also possible to draw only a subset of map tiles by providing a mask in [MAP()](API-Map#map).
 
 When F is omitted, all flags are retrieved/set as a single bitfield.
 
@@ -185,7 +185,7 @@ Because table indexes start at 1, colour 0 is given at the end in this case.
 PALT(C, [T])
 ```
 
-Set transparency for colour index to T (boolean) Transparency is observed by [SPR()](API-Graphics.md#sprn-x-y-w-h-flipx-flipy), [SSPR()](API-Graphics.md#ssprsx-sy-sw-sh-dx-dy-dw-dh-flipx-flipy), [MAP()](API-Map.md#map) and [TLINE()](API-Map.md#tlinex0-y0-x1-y1-mx-my-mdx-mdy-layers)
+Set transparency for colour index to T (boolean) Transparency is observed by [SPR()](API-Graphics#sprn-x-y-w-h-flipx-flipy), [SSPR()](API-Graphics#ssprsx-sy-sw-sh-dx-dy-dw-dh-flipx-flipy), [MAP()](API-Map#map) and [TLINE()](API-Map#tlinex0-y0-x1-y1-mx-my-mdx-mdy-layers)
 
 ```lua
 PALT(8, TRUE) -- RED PIXELS NOT DRAWN IN SUBSEQUENT SPRITE/TLINE DRAW CALLS

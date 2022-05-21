@@ -34,7 +34,7 @@ After PICO-8 boots, try typing some of these commands followed by enter:
 
 (Note: PICO-8 only displays upper-case characters -- just type normally without capslock!)
 
-You can build up an interactive program by using commands like this in the code editing mode along with two special callback functions [_UPDATE()](PICO-8-Program-Structure.md#pico-8-program-structure) and [_DRAW](PICO-8-Program-Structure.md#pico-8-program-structure). For example, the following program allows you to move a circle around with the cursor keys. Press Esc to switch to the code editor and type or copy & paste the following code:
+You can build up an interactive program by using commands like this in the code editing mode along with two special callback functions [_UPDATE()](PICO-8-Program-Structure#pico-8-program-structure) and [_DRAW](PICO-8-Program-Structure#pico-8-program-structure). For example, the following program allows you to move a circle around with the cursor keys. Press Esc to switch to the code editor and type or copy & paste the following code:
 
 ```lua
 X = 64  Y = 64
@@ -177,7 +177,7 @@ If there are changes to both the cart on disk and in the editor, a notification 
 DIDN'T RELOAD; UNSAVED CHANGES
 ```
 
-Alternatively, .lua text files can be modified in a separate editor and then included into the cartridge's code each time it is run using [\#INCLUDE](PICO-8-Program-Structure.md#include) (in the desired code location):
+Alternatively, .lua text files can be modified in a separate editor and then included into the cartridge's code each time it is run using [\#INCLUDE](PICO-8-Program-Structure#include) (in the desired code location):
 
 ``` lua
 #INCLUDE YOURFILE.LUA

@@ -25,7 +25,7 @@ Although PICO-8 accepts all button combinations, note that it is generally impos
 
 BTNP is short for "Button Pressed"; Instead of being true when a button is held down, BTNP returns true when a button is down AND it was not down the last frame. It also repeats after 15 frames, returning true every 4 frames after that (at 30fps; double that at 60fps). This can be used for things like menu navigation or grid-wise player movement.
 
-The state that BTNP reads is reset at the start of each call to [_UPDATE](PICO-8-Program-Structure.md) or [_UPDATE60](PICO-8-Program-Structure.md#update60), so it is preferable to use BTNP from inside one of those functions.
+The state that BTNP reads is reset at the start of each call to [_UPDATE](PICO-8-Program-Structure) or [_UPDATE60](PICO-8-Program-Structure#update60), so it is preferable to use BTNP from inside one of those functions.
 
 Custom delays (in frames at 30fps) can be set by poking the following memory addresses:
 

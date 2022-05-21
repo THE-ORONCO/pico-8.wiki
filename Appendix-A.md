@@ -1,7 +1,7 @@
 
 # Appendix A: P8SCII Control Codes
 
-When printed with [PRINT()](API-Graphics.md#printstr-x-y-col), some characters have a special meaning that can be used to alter things like the cursor position and text rendering style. Control characters in PICO-8 are CHR(0)…CHR(15) and can be written as an escaped sequence ("\n" for newline etc.)
+When printed with [PRINT()](API-Graphics#printstr-x-y-col), some characters have a special meaning that can be used to alter things like the cursor position and text rendering style. Control characters in PICO-8 are CHR(0)…CHR(15) and can be written as an escaped sequence ("\n" for newline etc.)
 
 Some control codes below take parameters which are written using a scheme that is a superset of hexadecimal format. That is, '0'…'f' also mean 0…15. But characters after 'f' are also accepted: 'g' means 16 and so on. Such parameters are written below as P0, P1.
 
@@ -11,7 +11,7 @@ For example, to print with a blue background ("\#c") and dark-grey foreground ("
 PRINT("\#C\F5 BLUE ")
 ```
 
-The only side effects on the draw state are changes in cursor position and foreground colour all other attributes are reset each time [PRINT()](API-Graphics.md#printstr-x-y-col) is called.
+The only side effects on the draw state are changes in cursor position and foreground colour all other attributes are reset each time [PRINT()](API-Graphics#printstr-x-y-col) is called.
 
 ## Control Codes
 
@@ -169,7 +169,7 @@ The first five bytes (character 0 is never drawn) describes attributes of the fo
 
 ## Default Attributes
 
-Although attributes are reset every time [PRINT()](API-Graphics.md#printstr-x-y-col) is called, it is possible to set their default values by writing to memory addresses 0x5f58…0x5f5b.
+Although attributes are reset every time [PRINT()](API-Graphics#printstr-x-y-col) is called, it is possible to set their default values by writing to memory addresses 0x5f58…0x5f5b.
 
 - 0x5f58 // bitfield
     | value      | description |

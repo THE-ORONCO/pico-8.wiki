@@ -2,7 +2,7 @@
 
 GPIO stands for "General Purpose Input Output", and allows machines to communicate with each other. PICO-8 maps bytes in the range 0x5f80…0x5fff to GPIO pins that can be
 
-POKE()ed (to output a value -- e.g. to make an LED light up) or [PEEK()](API-Memory.md#peekaddr-n)ed (e.g. to read the state of a switch).
+POKE()ed (to output a value -- e.g. to make an LED light up) or [PEEK()](API-Memory#peekaddr-n)ed (e.g. to read the state of a switch).
 
 GPIO means different things for different host platforms:
 | platform      | mapping                                               |
@@ -31,7 +31,7 @@ END
 
 ## Serial
 
-For more precise timing, the [SERIAL()](#serial) command can be used. GPIO writes are buffered and dispatched at the end of each frame, allowing clock cycling at higher and/or more regular speeds than is possible by manually bit-banging using [POKE()](API-Memory.md#pokeaddr-val1-val2) calls.
+For more precise timing, the [SERIAL()](#serial) command can be used. GPIO writes are buffered and dispatched at the end of each frame, allowing clock cycling at higher and/or more regular speeds than is possible by manually bit-banging using [POKE()](API-Memory#pokeaddr-val1-val2) calls.
 
 ### SERIAL(CHANNEL, ADDRESS, LENGTH)
 

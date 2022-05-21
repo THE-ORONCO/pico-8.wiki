@@ -78,7 +78,7 @@ Also displayed:
 
 ## FLIP()
 
-Flip the back buffer to screen and wait for next frame. This call is not needed when there is a [_DRAW()](PICO-8-Program-Structure.md#pico-8-program-structure) or [_UPDATE()](PICO-8-Program-Structure.md#pico-8-program-structure) callback defined, as the flip is performed automatically. But when using a custom main loop, a call to FLIP is normally needed:
+Flip the back buffer to screen and wait for next frame. This call is not needed when there is a [_DRAW()](PICO-8-Program-Structure#pico-8-program-structure) or [_UPDATE()](PICO-8-Program-Structure#pico-8-program-structure) callback defined, as the flip is performed automatically. But when using a custom main loop, a call to FLIP is normally needed:
 
 ```lua
 ::_::
@@ -92,7 +92,7 @@ END
 FLIP()GOTO _
 ```
 
-If your program does not call FLIP before a frame is up, and a [_DRAW()](PICO-8-Program-Structure.md#pico-8-program-structure) callback is not in progress, the current contents of the back buffer are copied to screen.
+If your program does not call FLIP before a frame is up, and a [_DRAW()](PICO-8-Program-Structure#pico-8-program-structure) callback is not in progress, the current contents of the back buffer are copied to screen.
 
 ## PRINTH(STR, [FILENAME], [OVERWRITE], [SAVE_TO_DESKTOP])
 
@@ -114,7 +114,7 @@ Use stat(4) to read the clipboard, but the contents of the clipboard are only av
 
 Returns the number of seconds elapsed since the cartridge was run.
 
-This is not the real-world time, but is calculated by counting the number of times [_DRAW()](PICO-8-Program-Structure.md#pico-8-program-structure) or [_DRAW()](PICO-8-Program-Structure.md#update60) is called. Multiple calls of TIME() from the same frame return the same result.
+This is not the real-world time, but is calculated by counting the number of times [_DRAW()](PICO-8-Program-Structure#pico-8-program-structure) or [_DRAW()](PICO-8-Program-Structure#update60) is called. Multiple calls of TIME() from the same frame return the same result.
 
 ## STAT(X)
 
@@ -179,7 +179,7 @@ EXTCMD("VIDEO", 0, 1) -- DEFAULT SCALING, SAVE TO USER DATA FOLDER
 
 The user data folder can be opened with EXTCMD("FOLDER") and defaults to the same path as the cartridge, or {pico-8 appdata}/appdata/appname for exported binaries.
 
-Due to the nature of the GIF format, all GIFs are recorded at 33.3fps, and frames produced by PICO-8 are skipped or duplicated in the GIF to match roughly what the user is seeing. To record exactly one frame each time [FLIP()](API-System.md#flip) is called, regardless of the runtime framerate or how long it took to generate the frame, use:
+Due to the nature of the GIF format, all GIFs are recorded at 33.3fps, and frames produced by PICO-8 are skipped or duplicated in the GIF to match roughly what the user is seeing. To record exactly one frame each time [FLIP()](API-System#flip) is called, regardless of the runtime framerate or how long it took to generate the frame, use:
 
 ```lua
 EXTCMD("REC_FRAMES")
