@@ -1,45 +1,45 @@
 
 # Appendix A: P8SCII Control Codes
 
-When printed with @PRINT(), some characters have a special meaning that can be used to alter things like the cursor position and text rendering style. Control characters in PICO-8 are CHR(0)…CHR(15) and can be written as an escaped sequence ("\n" for newline etc.)
+When printed with [PRINT()](API-Graphics.md#printstr-x-y-col), some characters have a special meaning that can be used to alter things like the cursor position and text rendering style. Control characters in PICO-8 are CHR(0)…CHR(15) and can be written as an escaped sequence ("\n" for newline etc.)
 
 Some control codes below take parameters which are written using a scheme that is a superset of hexadecimal format. That is, '0'…'f' also mean 0…15. But characters after 'f' are also accepted: 'g' means 16 and so on. Such parameters are written below as P0, P1.
 
-For example, to print with a blue background ("\#c") and dark gray foreground ("\f5"):
+For example, to print with a blue background ("\#c") and dark-grey foreground ("\f5"):
 
 ```lua
 PRINT("\#C\F5 BLUE ")
 ```
 
-The only side-effects on the draw state are changes in cursor position and foreground color all other attributes are reset each time @PRINT() is called.
+The only side effects on the draw state are changes in cursor position and foreground colour all other attributes are reset each time [PRINT()](API-Graphics.md#printstr-x-y-col) is called.
 
 ## Control Codes
 
 |code       | description|
 | ---       | ---        |
-| 0 "\0"    | terminate printing|
-| 1 "\*"    | repeat next character P0 times. ?"\*3a" --> aaa|
-| 2 "\#"    | draw solid background with colour P0 |
-| 3 "\-"    | shift cursor horizontally by P0-16 pixels|
-| 4 "\|"    | shift cursor vertically by P0-16 pixels|
-| 5 "\+"    | shift cursor by P0-16, P1-16 pixels|
-| 6 "\^"    | special command (see below)|
-| 7 "\a"    | audio (see below)|
-| 8 "\b"    | backspace|
-| 9 "\t"    | tab|
-| a "\n"    | newline|
-| b "\v"    | decorate previous character (see below)|
-| c "\f"    | set foreground colour|
-| d "\r"    | carriage return|
-| e "\014"  | switch to font defined at 0x5600|
-| f "\015"  | switch to default font|
+| 0 "\\0"    | terminate printing|
+| 1 "\\*"    | repeat next character P0 times. ?"\\*3a" --> aaa|
+| 2 "\\#"    | draw solid background with colour P0 |
+| 3 "\\-"    | shift cursor horizontally by P0-16 pixels|
+| 4 "\\\|"    | shift cursor vertically by P0-16 pixels|
+| 5 "\\+"    | shift cursor by P0-16, P1-16 pixels|
+| 6 "\\^"    | special command (see below)|
+| 7 "\\a"    | audio (see below)|
+| 8 "\\b"    | backspace|
+| 9 "\\t"    | tab|
+| a "\\n"    | newline|
+| b "\\v"    | decorate previous character (see below)|
+| c "\\f"    | set foreground colour|
+| d "\\r"    | carriage return|
+| e "\\014"  | switch to font defined at 0x5600|
+| f "\\015"  | switch to default font|
 
 ## Special Commands
 
-These commands all start with "\^" and take up to 2 parameters (P0, P1) For example, to clear screen to dark blue: print("\^c1")
+These commands all start with "\\^" and take up to 2 parameters (P0, P1) For example, to clear screen to dark blue: print("\\^c1")
 | command   | description |
 | ---       | ---         |
-| 1..9| skip 1,2,4,8,16,32..256 frames  |
+| 1…9| skip 1,2,4,8,16,32…256 frames  |
 | c| cls to colour P0, set cursor to 0,0|
 | d| set delay to P0 frames for every character printed|
 | g| set cursor position to home|
@@ -47,12 +47,12 @@ These commands all start with "\^" and take up to 2 parameters (P0, P1) For exam
 | j| jump to absolute P0*4, P1*4 (in screen pixels)|
 | r| set rhs character wrap boundary to P0*4|
 | s| set tab stop width to P0 pixels (used by "\t")|
-| x| set character width  (default: 4)|
+| x| set character width (default: 4)|
 | y| set character height (default: 6)|
 
 ## Rendering mode options  
 
-prefix these with "-" to disable: e.g. ?"\^i on \^-i off"
+prefix these with "-" to disable: e.g. ?"\\^i on \\^-i off"
 | command   | description |
 | ---       | ---         |
 |w |wide mode: scales by 2x1 |
@@ -61,7 +61,7 @@ prefix these with "-" to disable: e.g. ?"\^i on \^-i off"
 |p |pinball mode: equivalent to setting wide, tall and stripey|
 |i |invert|
 |b |border: toggle 1px padding on left and top // on by default|
-|# |solid background  // off by default, but enabled automatically by \#|
+|# |solid background  // off by default, but enabled automatically by \\#|
 
 ## Raw memory writes
 
@@ -99,13 +99,13 @@ To print a cat:
 ?"\A12" -- PLAY EXISTING DATA AT SFX 12
 ```
 
-If an sfx index is not specified, a non-active sfx between 60…63 is selected automatically. To fill the SFX with data before playback, the following commands can then be appended.
+If an SFX index is not specified, a non-active SFX between 60…63 is selected automatically. To fill the SFX with data before playback, the following commands can then be appended.
 
 1. (optional) SFX attributes must appear once at the start as they apply to the whole sound:
    | attributes | description |
    | ---        |   ---       |
-   | s P0       | set the sfx speed|
-   | l P0 P1    | set the sfx loop start and end points|
+   | s P0       | set the SFX speed|
+   | l P0 P1    | set the SFX loop start and end points|
 
 2. Note data:
 
@@ -125,8 +125,8 @@ If an sfx index is not specified, a non-active sfx between 60…63 is selected a
     | attributes | description |
     | ---        |   ---       |
     |i P0        | set the instrument (default: 5)|
-    |v P0        | set the volume     (default: 5)|
-    |x P0        | set the effect     (default: 0)|
+    |v P0        | set the volume (default: 5)|
+    |x P0        | set the effect (default: 0)|
 
     For example, to play a fast (speed 4), staccato (effect 5) arpeggio starting at C1:
 
@@ -169,7 +169,7 @@ The first five bytes (character 0 is never drawn) describes attributes of the fo
 
 ## Default Attributes
 
-Although attributes are reset every time @PRINT() is called, it is possible to set their default values by writing to memory addresses 0x5f58…0x5f5b.
+Although attributes are reset every time [PRINT()](API-Graphics.md#printstr-x-y-col) is called, it is possible to set their default values by writing to memory addresses 0x5f58…0x5f5b.
 
 - 0x5f58 // bitfield
     | value      | description |

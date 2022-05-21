@@ -1,3 +1,5 @@
+# PICO 8 Program Structure
+
 When a PICO-8 programs runs, all of the code from tabs is concatenated (from left to right) and
 executed. It is possible to provide your own main loop manually, but typically PICO-8 programs
 use 3 special functions that, if defined by the author, are called during program execution:
@@ -76,11 +78,11 @@ Best use only one or the other if you're unsure how this works.
 - PICO-8 numbers have limited accuracy and range; the minimum step between numbers is approximately 0.00002 (0x0.0001), with a range of -32768 (-0x8000) to approximately 32767.99999 (0x7fff.ffff)\
 If you add 1 to a counter each frame, it will overflow after around 18 minutes!
 - Lua arrays are 1-based by default, not 0-based. FOREACH starts at TBL[1], not TBL[0].
-- @COS() and @SIN() take 0..1 instead of 0..PI*2, and @SIN() is inverted.
-- @SGN(0) returns 1.
+- [COS()](API-Math.md#cosx) and [SIN()](API-Math.md#sinx) take 0…1 instead of 0…PI*2, and [SIN()](API-Math.md#sinx) is inverted.
+- SGN(0) returns 1.
 
 ## CPU
 
-Although PICO-8 does not have a clearly defined CPU, there is a virtual CPU speed of 8MHz, where each lua vm instruction costs around 2 cycles. Built-in operations like drawing sprites also have a CPU cost. This means that a PICO-8 cartridge made on a host machine with a powerful CPU can still be guaranteed to run (reasonably) well on much slower machines, and to not drain too much battery on phones / when running on the web.
+Although PICO-8 does not have a clearly defined CPU, there is a virtual CPU speed of 8MHz, where each Lua vm instruction costs around 2 cycles. Built-in operations like drawing sprites also have a CPU cost. This means that a PICO-8 cartridge made on a host machine with a powerful CPU can still be guaranteed to run (reasonably) well on much slower machines, and to not drain too much battery on phones / when running on the web.
 
-To view the CPU load while a cartridge is running, press CTRL-P to toggle a CPU meter, or print out @STAT(1) at the end of each frame.
+To view the CPU load while a cartridge is running, press CTRL-P to toggle a CPU meter, or print out [STAT(1)](API-System.md#statx) at the end of each frame.

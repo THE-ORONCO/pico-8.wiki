@@ -2,19 +2,19 @@
 
 ## v0.2.4c
 
-- Added: save @url -- stores code + gfx as a URL if it can be encoded in 2040 characters
-- Added: html exports store volume/mute and other settings
+- Added: save @url -- stores code + GFX as a URL if it can be encoded in 2040 characters
+- Added: HTML exports store volume/mute and other settings
 - Added: ctrl-g in sprite editor to toggle grid lines when zoomed in
-- Added: IMPORT -L FOO.PNG to import a 128x128 png to the cartridge label
-- Added: EXPORT -L FOO.PNG to export a 128x128 png of the cartridge label
+- Added: IMPORT -L FOO.PNG to import a 128x128 PNG to the cartridge label
+- Added: EXPORT -L FOO.PNG to export a 128x128 PNG of the cartridge label
 - Added: EXPORT -T FOO.P8.ROM to export only code section (t for tiny)
 - Added: ctrl-click on character count (bottom right) to see the twitter count (glyphs count as 2)
 - Added: \_\_meta:*\_\_ section to .p8 format -- can be used by external tools to store custom data
 - Added: extcmd("audio_rec") works from exported binaries, and with custom exported filenames
 - Added: read_controllers_in_background in config.txt (0 by default)
 - Changed: .p8.rom files that are 0x3d00 bytes or less are loaded into code section
-- Changed: saved filenames can not include gylphs, or any of !"#$%&'()*+,-:;<=>?[\]^`{|}~
-- Fixed: can't drag and drop png into sprite editor
+- Changed: saved filenames can not include gylphs, or any of !"#$%&'()*+,-:;<=>?[\\]^`{|}~
+- Fixed: can't drag and drop PNG into sprite editor
 - Fixed: binary exports: ctrl-r causes crash when there is no whitespace at end of source code
 - Fixed: Using -run switch to launch a cart that fails to run -> get stuck in boot screen.
 - Fixed: selection after ctrl-a reports length chars+1
@@ -23,8 +23,8 @@
 - Fixed: transform_screen (config.txt) not observed by pause menus and other overlayed elements
 - Fixed: Double-clicking sfx thumbnail (in sfx overview screen) only works after playing music
 - Fixed: Pressing [a] to release looping sfx in sfx editor is broken
-- Fixed: sfx(46)..sfx(56) return -1 immediately after playing music but before host OS has called audio mixer
-- Fixed: Tokens counted as 2 instead of 1: ..= ^= >><= <<>=
+- Fixed: sfx(46)…sfx(56) return -1 immediately after playing music but before host OS has called audio mixer
+- Fixed: Tokens counted as 2 instead of 1: …= ^= >><= <<>=
 - Fixed: Negative number counted as 2 tokens instead of one when preceeded by: \ & | ^^ << >> >>> >>< <<>
 - Fixed: tostr(tbl) / print(tbl) acts like tostr(tbl, 1) when tbl has a metatable
 - Fixed: ?"\\tx" does not advance to next tab stop
@@ -34,46 +34,46 @@
 ## v0.2.4b
 
 - Added: l in sprite sheet navigator to set loop start / end points (then q,w or a,z to navigate)
-- Added: ctrl-b in gfx editor to paste 2x2 original size ("paste big")
-- Added: DEL / backspace to clear selected region in gfx / map editors, and ctrl-x to cut
+- Added: ctrl-b in GFX editor to paste 2x2 original size ("paste big")
+- Added: DEL / backspace to clear selected region in GFX / map editors, and ctrl-x to cut
 - Added: aggressive_backups option in config.txt (off by default)
 - Added: transform_screen in config.txt to globally rotate / flip the video output
 - Added: stat(57) (boolean) true when music triggered by music() is playing or about to start
 - Changed: memset() faster than using peek4/poke4; now 2 cycles per byte at 8MHz (was 4)
 - Changed: "running at < 30fps" warning on boot now only for raspi builds, and w/ higher tolerance
 - Changed: Controller inputs are accepted even when PICO-8 is not the foreground application
-- Changed: Map can be located at 0x1000 .. 0x2f00 using poke(0x5f56, 0x11) .. poke(0x5f56,0x2f)
-- Changed: Dotty text mode is now "\^=" ("Stripey") instead of "\^." // #gunayawuho #klax #impossible
+- Changed: Map can be located at 0x1000 … 0x2f00 using poke(0x5f56, 0x11) … poke(0x5f56,0x2f)
+- Changed: Dotty text mode is now "\\^=" ("Stripey") instead of "\\^." // #gunayawuho #klax #impossible
 - Fixed: (not confirmed) crash causing 0-byte .p8 when audio mixer is called during save / run
-- Fixed: preprocessor not counting comments as white space; should allow: ".. end--[[]]if .."
+- Fixed: preprocessor not counting comments as white space; should allow: "… end--[[]]if …"
 - Fixed: pal(nil) behaving the same way as pal(0); should be same as pal() // broke #rtype-2
 - Fixed: note entry in sfx tracker is silent after running cartridge until pressing space to playback
 - Fixed: sub("abc", 4, 4) returns "c" (regression in 0.2.4)
 - Fixed: SPLORE cart update prompt does not appear when server replies too quickly (race condition)
 - Fixed: SPLORE cart update prompt only checks version once per session (can't refresh until it shows up)
-- Fixed: EXPORT command does not flatten includes when exporting to .p8.png / .p8.rom format
+- Fixed: EXPORT command does not flatten includes when exporting to .p8.PNG / .p8.rom format
 - Fixed: EXPORT command discards source code changes since last run or load
-- Fixed: printing a one-off glyph using "\^." terminates the whole string when last byte is a zero
+- Fixed: printing a one-off glyph using "\\^." terminates the whole string when last byte is a zero
 - Fixed: Crash when loading a cart with fewer tabs, then creating a new tab and pasting.
 - Fixed: . command runs at 30fps even for a 60fps cart (-> _update60 is called twice,_draw once)
 - Fixed: Custom menu items become broken after suspending a cart, entering a lua command, and then resuming
-- Fixed: memset() with a non-zero value in shared memory region (0x1000..0x1fff) causes garbage corresponding mget() values
+- Fixed: memset() with a non-zero value in shared memory region (0x1000…0x1fff) causes garbage corresponding mget() values
 - Fixed: web player/exports: ctrl-r causes erroneous "external changes reloaded" message and code corruption
 
 ## v0.2.4
 
 - Added: Video and spritesheet memory addresses can be mapped to each other
 - Added: Map memory address can be mapped to 0x8000 // POKE(0x5f56, 0x80)
-- Added: stat(46)..stat(56): higher resolution and more accurate reporting of audio state
-- Added: Print one-off characters with ?"\^:447cb67c3e7f0106 hey" (or "\^." for binary data)
+- Added: stat(46)…stat(56): higher resolution and more accurate reporting of audio state
+- Added: Print one-off characters with ?"\\^:447cb67c3e7f0106 hey" (or "\\^." for binary data)
 - Added: chr() can take multiple arguments to construct an arbitrarily long string
-- Added: sub(str, pos, _) to get a single character at position pos
+- Added: sub(str, pos, \_) to get a single character at position pos
 - Added: Warning on boot when PICO-8 is running below 30fps
-- Added: Automatic scrolling caused by print() (with no x,y given) can be disabled with POKE(0x5f36,0x40)
+- Added: Automatic scrolling caused by print() (with no x, y given) can be disabled with POKE(0x5f36,0x40)
 - Added: .p8.rom format can be used by cstore(), reload() and in multicarts
-- Added: EXPORT accepts .p8 .p8.png .p8.rom formats (can be used to save a copy, or convert from commandline)
+- Added: EXPORT accepts .p8 .p8.PNG .p8.rom formats (can be used to save a copy, or convert from commandline)
 - Added: 64-bit RaspberryPi OS Builds and Exporters
-- Added: ASCII .txt version of manual included in archives & on website (synced with new html version)
+- Added: ASCII .txt version of manual included in archives & on website (synced with new HTML version)
 - Added: Auto-hide mouse cursor when typing (adjustable in config.txt)
 - Changed: .p8.rom file format can be less than 32k -- is padded with zeros to 32k on load
 - Changed: sub() costs some cpu based on the length of the string
@@ -82,7 +82,7 @@
 - Changed: 64k of Base RAM is standard (no need to set the hardware extension bit)
 - Changed: By default, draw colour resets to 6 when program is suspended
 - Changed: map() can take nil parameters for source_w, source_h to indicate default values
-- Changed: pal(n) (a single integer) to reset a single palette 1..3 (draw, display, secondary)
+- Changed: pal(n) (a single integer) to reset a single palette 1…3 (draw, display, secondary)
 - Changed: Can turn P8SCII wrap on/off with "\^$", "\^-$"
 - Changed: config.txt is not saved on exit when changes are made to it while PICO-8 is open
 - Changed: added code editor undo points when changing between identifier and non-identifier characters
@@ -91,7 +91,7 @@
 - Fixed: (Mac, Linux) load("#`echo ohno`") is executed // + server-side mitigation for splore
 - Fixed: stat(31) returns 2 parameters (bug introduced in 0.2.3)
 - Fixed: split() and sub() fail on strings containing "\0"
-- Fixed: ctrl-x on song pattern appears to work, but music() plays sfx 1..4
+- Fixed: ctrl-x on song pattern appears to work, but music() plays sfx 1…4
 - Fixed: Text getting cut off after console scrolling when using print with draw_y_offset (0x5f5b)
 - Fixed: camera(0,128) cursor(0,128) print("\n") causes unnecessary console scrolling
 - Fixed: last music pattern not saved when only channel 3 is used and other channels are defaults
@@ -124,35 +124,35 @@
 - Changed: added warning to fullscreen_method 2 in config.txt (gives erratic behaviour under some drivers)
 - Changed: cheaper OP_MOVE, OP_UNM lua vm instructions so that e.g. "local a=0-b" is not faster than "local a=-b"
 - Fixed: peek*() / poke*() do not charge extra cpu when reading or writing multiple values
-- Fixed: fget(n) returns junk when n is out of range (0..255); should return 0 in that case
+- Fixed: fget(n) returns junk when n is out of range (0…255); should return 0 in that case
 - Fixed: dropped .PNG files not detected as images when filename uses uppercase extension
 - Fixed: line()/tline() illegal writes caused by faulty clipping when (x1-x0) or (y1-y0) >= 0x8000
-- Fixed: -accept_future 1 only worked with .p8.png files; now also applies to .p8
+- Fixed: -accept_future 1 only worked with .p8.PNG files; now also applies to .p8
 - Fixed: ?"\a7f" does not play f (happens only when f is the first note)
 - Fixed: abs(0x8000) return 0x0.0001 (should be 0x7fff.ffff)
 - Fixed: parameter string (stat(6)) is dropped when passed via RUN command
 - Fixed: preprocessing of form: "x += x<0 and -1 or 1" broken for operators <, >
 - Fixed: tab not accepted as whitespace for some preprocessor operations
 - Fixed: stat(1) wraps around when cpu is >= 2.0 (regression in 0.2.2)
-- Fixed: pressing SHIFT+ENTER on "local function foo()" or after "if (..) else" doesn't insert "end"
+- Fixed: pressing SHIFT+ENTER on "local function foo()" or after "if (…) else" doesn't insert "end"
 - Fixed: pal() does not reset secondary palette to system default
 - Fixed: 0x808 audio does not respect pausing / volume / is not recorded with extcmd("audio_rec")
 - Fixed: 'h' pressed in sprite editor toggles hex mode in map editor
 - Fixed: After pressing shift-tab to toggle 128x128 map view, active draw area is still only 128x112
-- Fixed: Attempt to navigate to non-existant tab after running: function _update60()_update60=nil end
+- Fixed: Attempt to navigate to non-existant tab after running: function \_update60()_update60=nil end
 - Fixed: stat(101) not returning cart id when running from BBS web player
-- Fixed: print() wrapping + scrolling; e.g. from commandline: while(true) print(chr(254+rnd(2)).."\0")
+- Fixed: print() wrapping + scrolling; e.g. from commandline: while(true) print(chr(254+rnd(2))…"\0")
 - Fixed: integer divide assignment operator (\=) costs 2 tokens instead of 1
 
 ## v0.2.2c
 
 - Fixed: ?"\ac0" starts from d#0 instead of c0 (again -- 0.2.2b was still broken)
 - Fixed: splore local directory navigation fails when using a relative home path set with -home
-- Fixed: export .lua.png only shows the first 2730 lines
+- Fixed: export .lua.PNG only shows the first 2730 lines
 
 ## v0.2.2b
 
-- Added: export foo.lua.png to get an image of the cartridge's source code
+- Added: export foo.lua.PNG to get an image of the cartridge's source code
 - Added: Pause menu can be forced to appear by holding down pause for 300ms (even if program blocks it)
 - Added: extcmd("set_filename","foo") -- set the filename of the next screenshot or gif (can include %d)
 - Added: extcmd("set_title","foo") -- set window title (useful for exported binaries)
@@ -162,7 +162,7 @@
 - Changed: filled circles/ovals that contain clipping region cost the same as the equivalent rectfill
 - Changed: shift+enter in code editor only auto-completes block for DO, THEN, REPEAT or FUNCTION
 - Fixed: ?"\ac0" starts from d#0 instead of c0
-- Fixed: preprocessor regression when using string at end of ..= statement: if (true) then a..="b" end
+- Fixed: preprocessor regression when using string at end of …= statement: if (true) then a…="b" end
 - Fixed: pressing L / R in paused menu is registered by running program after closing menu
 - Fixed: printing text in tall mode (?"\^ttall") via commandline can chop off bottom line before scrolling
 - Fixed: drag-select text with cursor at bottom or top of screen scrolls too fast
@@ -176,7 +176,7 @@
 - Fixed: map and spritesheet exporters do not respect current display palette and 0x5F36:0x8 (draw spr 0)
 - Fixed: code editor: cursor position off by one when selecting character after glyph (0.2.2 regression)
 - Fixed: code editor: tab names don't show up when 100% punyfont
-- Fixed: import spritesheet.png failing under MacOS (0.2.2 regression)
+- Fixed: import spritesheet.PNG failing under MacOS (0.2.2 regression)
 - Fixed: export single sfx to .wav crashes when contains sfx instrument references
 
 ## v0.2.2
@@ -185,7 +185,7 @@
 - Added: SFX length (leave the second loop value at 0 to use). Can be >= 32.
 - Added: P8SCII control characters when using print() -- can adjust colour and cursor position etc.
 - Added: User-defined font at 0x5600, accessible via control character \014
-- Added: poke(addr, val0, val1, val2 .. valn) -- same for poke2, poke4
+- Added: poke(addr, val0, val1, val2 … valn) -- same for poke2, poke4
 - Added: can peek multiple values:  a,b,c = peek(addr, 3)  -- same for peek2, peek4
 - Added: Locked mouse pointer // poke(0x5f2d, 0x5) and then stat(38),stat(39) to read
 - Added: right click in sfx pitch mode to grab the instrument of that note
@@ -194,33 +194,33 @@
 - Added: ctrl-c at empty command prompt to copy the most recent error message
 - Added: extcmd("screen",0,1) / extcmd("video",0,1) saves files in same path as cart / exported executable or app.
 - Added: set bit POKE(0x5F36, 0x8) to treat sprite 0 as opaque when drawn by map(), tline()
-- Added: shift-tab in gfx/map editor for full-fullscreen mode (with no red menu bars)
+- Added: shift-tab in GFX/map editor for full-fullscreen mode (with no red menu bars)
 - Added: extcmd("rec_frames") to record each gif frame only when flip() is called regardless of rendering speed
 - Added: extcmd("folder") to open the folder on the host operating system (where printf, extcmd saves files to)
 - Added: custom menu callbacks can optionally leave the pause menu open, and can read LEFT and RIGHT button presses
-- Added: ctrl-h hex mode in map / gfx views (displays current sprite in hex, and shows map tile values)
-- Added: export map as a single image with export foo.map.png
-- Added: @weeble's gamepad improvements to the default html shell (dpad layout detection, better mapping / hotplugging)
+- Added: ctrl-h hex mode in map / GFX views (displays current sprite in hex, and shows map tile values)
+- Added: export map as a single image with export foo.map.PNG
+- Added: @weeble's gamepad improvements to the default HTML shell (dpad layout detection, better mapping / hotplugging)
 - Added: stack trace on bad memory access e.g. poke(-1,0)
 - Added: fillp can now be applied to sprite drawing (spr / sspr / map / tline), using colours from the secondary palette
 - Improved: General optimisation pass; heavy carts use 20~30% less host cpu
 - Changed: Most api functions are local by default for performance. use "pico8 -global_api 1" if needed for debugging.
 - Changed: unpack() now has a non-zero cost but still fairly fast
-- Changed: .. operator has a small cost based on number of characters concatenated
+- Changed: … operator has a small cost based on number of characters concatenated
 - Changed: LOADK vm instruction costs 1 cycles (was 2) // otherwise "c=0" costs more than "c=a+b"!
 - Changed: removed function cpu refunds; speed-critical calls to bitwise function should use operator counterparts instead.
 - Changed: Incremental garbage collection each frame for improved performance.
 - Changed: stat(0) performs garbage collection in order to obtain a meaningful result; use stat(99) for raw value
 - Changed: options menu always available from pause menu (used to only be available in web exports)
 - Changed: tostr() returns "" instead of nil
-- Changed: exporting gif/png from web version now creates a pop-up div that can be dismissed
+- Changed: exporting gif/PNG from web version now creates a pop-up div that can be dismissed
 - Changed: print() from commandline automatically wraps long strings
 - Changed: print() returns the x position of the next character to be printed (can be used to calculate text width)
 - Changed: glyph constants set only when running cartridge, not when running a command from prompt
 - Changed: Using printh from exported carts outputs files in the same folder as the .exe / .app
 - Changed: type() returns nothing instead of causing a runtime error
 - Changed: fill pattern is cleared when program is suspended by default. Use poke(0x5f2e,0x20) to preserve.
-- Changed: reset() resets everything from 0x5f00..0x5f7f, same as when program is initialised (including new random seed)
+- Changed: reset() resets everything from 0x5f00…0x5f7f, same as when program is initialised (including new random seed)
 - Changed: font tweaks for hiragana, katagana, ampersand characters
 - Changed: (raspi) separate binaries that support gpio to remove wiringPi dependency and gpio poking-related crashes
 - Fixed: Diagonal lines in editor contain an incorrect step when snapping to -1:1, 1:-1
@@ -241,7 +241,7 @@
 - Fixed: stat(13),stat(15) reporting y coordinates of menu with 0 items
 - Fixed: memory leak when saving gifs (causes web export to crash after a few records)
 - Fixed: print() linefeeds clobber multi-line text printed at bottom of screen
-- Fixed: preprocessor can not handle form: "::_::a+=1" (regression in 0.2.1)
+- Fixed: preprocessor can not handle form: "::\_::a+=1" (regression in 0.2.1)
 - Fixed: When split() by group size (e.g. split("ab12",2,false)), last parameter ignored
 - Fixed: partial cstore (len < 0x4300) from splore/export clobbering data outside that range on subsequent reload
 - Fixed: joystick stops responding after unplug and plug back in twice (also happens when some devices sleep / wake up)
@@ -251,14 +251,14 @@
 - Fixed: should only be able to call from commandline: cd mkdir install_games keyconfig info
 - Fixed: controller menu (pause->options->controls) does not show custom key settings
 - Fixed: -export failing to find files relative from current path
-- Fixed: -export failing to locate html template path
+- Fixed: -export failing to locate HTML template path
 - Fixed: binary export storing multicart cart names with path (should be named "dat1.p8", not "dat/dat1.p8")
 - Fixed: pause menu broken when cartridge is launched from splore and run() is called inside first frame
 - Fixed: text printing does not respect draw palette (was broken in 0.2) // ref: /bbs/?tid=41428
 - Fixed: for backwards compatibility, non-numbery colour parameters should be taken to mean zero
 - Fixed: preprocessor: self assignment with quoted function calls on RHS a+=1+cos"0"
 - Fixed: ctrl-r during pause menu only takes effect after closing menu
-- Fixed: (bug in RC1) pack(...).n is zero
+- Fixed: (bug in RC1) pack(….).n is zero
 - Fixed: (bug in RC1) using filters noiz:1, dampen:2, lpf is not applied to melodic instruments (but should be)
 
 ## v0.2.1b
@@ -266,7 +266,7 @@
 - Added: split(str,"") splits by single characters
 - Updated: Tower of Archeos 1.1 via INSTALL GAMES
 - Fixed: print(num,x,y) always prints numbers num in hexidecimal
-- Fixed: .p8.png decoder can enter an infinite loop (caused exports to freeze on boot)
+- Fixed: .p8.PNG decoder can enter an infinite loop (caused exports to freeze on boot)
 - Fixed: Can't save screenshot/gif when running a BBS cart with illegal characters in title.
 - Fixed: INSTALL_GAMES is broken
 - Fixed: Mouse is broken in HTML exports
@@ -284,10 +284,10 @@
 - Added: -e to add an extra file to exported binaries zip files // export -e manual.txt foo.bin
 - Added: RESET command to reset the runtime / draw state
 - Added: drag and drop cartridges into PICO-8 window to load them
-- Added: hash stored in .p8.png so that cartridges corrupted by image quantization can show a specific error
+- Added: hash stored in .p8.PNG so that cartridges corrupted by image quantization can show a specific error
 - Added: raw data blocks in compressed code format (useful for storing long binary strings efficiently)
 - Added: clip(x,y,w,h,true): 5th parameter indicates that the clipping region should be clipped by the old one
-- Added: -export switch can be used to convert .p8 files to .p8.png from commandline. // pico8 foo.p8 -export foo.p8.png
+- Added: -export switch can be used to convert .p8 files to .p8.PNG from commandline. // pico8 foo.p8 -export foo.p8.PNG
 - Added: extcmd("screen",scale) and extcmd("video",scale) to override the default scale (e.g. scale 2 means 256x256)
 - Added: printh(str, filename, overwrite, save_to_desktop) -- 4th parameter to save output file to desktop
 - Changed: add(), del() no longer implemented with Lua snippet; lower cpu cost.
@@ -304,17 +304,17 @@
 - Changed: tostr() returns nil (used to return "[nil]")
 - Changed: don't need to set bit 0x40 at address 0x5f2c to use secondary palette.
 - Improved: exported binary's data.pod file 90% smaller (~870k -> ~85k)
-- Fixed: pack(...).n is shifted right 16 bits
+- Fixed: pack(….).n is shifted right 16 bits
 - Fixed: ctrl-r doesn't reload external changes for carts which are over compressed code capacity
 - Fixed: false positives when detecting external changes for some older cart versions
-- Fixed: .p8.png carts saved with dense code (compressed size > raw size, including very small carts) stores junk
-- Fixed: error message duplication when loading future version of .p8.png carts
+- Fixed: .p8.PNG carts saved with dense code (compressed size > raw size, including very small carts) stores junk
+- Fixed: error message duplication when loading future version of .p8.PNG carts
 - Fixed: Illegal colours can enter spritesheet via serach-replace after setting with color()
 - Fixed: Preprocessor: "foo():a().x+=1" "a=b[1]c+=1"
 - Fixed: hex numbers written with punyfont characters breaks syntax high-lighting
 - Fixed: shift+- in sprite editor jumps too far vertically when zoomed in
 - Fixed: clicking a note in sfx editor creates a selection (-> backspace clears without moving rows)
-- Fixed: print()/printh()/stop() doesn't respect __tostring metatable method (regression)
+- Fixed: print()/printh()/stop() doesn't respect \_\_tostring metatable method (regression)
 - Fixed: time() and btnp() speed changes after stopping program, typing a command and then resuming.
 - Fixed: phantom drag & drop events sent to unused music channels causing them to occasionally unmute themselves
 - Fixed: undo after moving sprites in map mode only undoes the changes to the map and not the spritesheet.
@@ -374,7 +374,7 @@
 - Fixed: code compression suddenly much worse for carts > 32k chars
 - Fixed: code compression ratio can be less than 1 in extreme cases  
 - Fixed: pasting a string ending in '1' into the command prompt opens the editor
-- Fixed: html export can run out of pre-allocated heap when doing heavy string operations
+- Fixed: HTML export can run out of pre-allocated heap when doing heavy string operations
 - Fixed: hex memory addresses displayed in puny font on windows
 - Fixed: devkit mouse message shown once per cart -- should be once per chain of carts
 - Fixed: can't paste sfx notes after moving to another sfx via keyboard
@@ -444,12 +444,12 @@
 - Added: Search for similar (shared tags) cartridges, or by thread
 - Added: predefined fillp() pattern values assigned to glyphs
 - Added: btnp() custom delays (poke 0x5f5c, 0x5f5d)
-- Added: "." shorthand command for advancing a single frame (calls _update,_draw if they exist)
+- Added: "." shorthand command for advancing a single frame (calls \_UPDATE, \_DRAW if they exist)
 - Added: Current editor/cart view is recorded every 3 seconds to [app_data]/activity_log.txt
 - Added: Cutting (ctrl-x) and pasting selected sprites while in map view to also adjust map references to those sprites
-- Added: Clipboard is supported in the html exports (with some limitations) // load #wobblepaint for an example.
+- Added: Clipboard is supported in the HTML exports (with some limitations) // load #wobblepaint for an example.
 - Added: Can load .lua files as cartridges
-- Added: Operators: ..= ^= \ \= & | ^^ << >> >>> ~ &= |= ^^= <<= >>= >>>= @ @@(update: @@ replaced with %) $
+- Added: Operators: …= ^= \ \= & | ^^ << >> >>> ~ &= |= ^^= <<= >>= >>>= @ @@(update: @@ replaced with %) $
 - Added: New demo carts: waves.p8 dots3d.p8 automata.p8 wander.p8 cast.p8 jelpi.p8 (use INSTALL_DEMOS)
 - Added: Extra pre-installed games: Embrace, 8 Legs to Love (use INSTALL_GAMES)
 - Added: Splore cart labels for .p8 files
@@ -461,9 +461,9 @@
 - Added: Button / dpad states exposed in memory at 0x5f4c (8 bytes)
 - Added: Random number generator state exposed at 0x5f44 (8 bytes)
 - Added: pico8_dyn version is included when exporting to Raspberry Pi
-- Added: allow_function_keys option in config.txt (CTRL 6..9 are now preferred -- will phase out F6..F9 if practical)
+- Added: allow_function_keys option in config.txt (CTRL 6…9 are now preferred -- will phase out F6…F9 if practical)
 - Added: Visible tab characters (draw_tabs in config.txt)
-- Added: pal({1,2,3..}) means: use the value for each key 0..15 in a table
+- Added: pal({1,2,3…}) means: use the value for each key 0…15 in a table
 - Added: palt(bitfield) means: set the colour transparency for all 16 colours, starting with the highest bit
 - Added: Options menu for binary exports (sound / fullscreen / controls)
 - Added: Shape drawing tools in sprite and map editor
@@ -494,7 +494,7 @@
 - Changed: Can hold control when clicking number fields (spd, pattern index etc.) to increment/decrement by 4 (was shift)
 - Fixed: HTML exports running at 60fps sometimes appear to repeatedly speed up and slow down
 - Fixed: HTML export layout: sometimes broken -- option buttons overlapping in the same place
-- Fixed: __tostring metatable methods not observed by tostr() / print() / printh()
+- Fixed: \_\_tostring metatable methods not observed by tostr() / print() / printh()
 - Fixed: Mac OSX keyboard permissions (fixed in SDL2 0.2.12)
 - Fixed: Audio mixer: SFX with loop_end > 32 would sometimes fail to loop back
 - Fixed: btn() firing a frame late, and not on the same frame as stat(30)
@@ -502,7 +502,7 @@
 - Fixed: Exports do not flatten #include'd files
 - Fixed: Default window size has too much black border (now reverted to previous default)
 - Fixed: Functions yielded inbetween frames occasionally push an extra return value (type:function) to the stack
-- Fixed: can't load png-encoded carts with code that starts with a :
+- Fixed: can't load PNG-encoded carts with code that starts with a :
 - Fixed: .gif output unnecessarily large
 - Fixed: .gif recording skipping frames when running at 15fps
 - Fixed: printh does not convert to unicode when writing to console or to a file
@@ -532,7 +532,7 @@
 - Fixed: Infinite RUN() loop crashes PICO-8
 - Fixed: Mouse cursor is not a finger on top of most "pressable" button-style elements
 - Fixed: CD command fails when root_path is relative (e.g. "pico8 -root_path .")
-- Fixed: poke in fill pattern addresses (0x5f31..0x5f33) discards some bits
+- Fixed: poke in fill pattern addresses (0x5f31…0x5f33) discards some bits
 - Fixed: After using ctrl-click in map editor, can not modify map outside that region
 - Fixed: Shift-selecting sprites from bottom right to top left selects wrong region
 - Fixed: Changing GIF_LEN from PICO-8 commandline sometimes breaks gif saving
@@ -544,11 +544,11 @@
 - Fixed: Map editor's stamp tool wraps around when stamping overlapping the right edge.
 - Fixed: Very quick/light tap events sometimes do not register
 - Fixed: SFX tracker mode: can't copy notes with shift-cursors before clicking (whole sfx is copied instead)
-- Fixed: "..." breaks syntax highlighting
+- Fixed: "…." breaks syntax highlighting
 - Fixed: Click on text, press up/down -> cursor reverts to previous horizontal position
-- Fixed: CTRL-[a..z] combinations processed twice under some linux window managers
+- Fixed: CTRL-[a…z] combinations processed twice under some linux window managers
 - Fixed: ctrl-up/down to jump to functions in the code editor breaks when "function" is followed by a tab
-- Fixed: map & gfx drawing selection is not applied consistently between tools
+- Fixed: map & GFX drawing selection is not applied consistently between tools
 - Fixed: Using right mouse button to pick up a colour / tile value sometimes also applies current tool
 
 ## v0.1.12c
@@ -569,17 +569,17 @@
 - Fixed: Last line endpoint not present in draw state memory
 - Fixed: Ubuntu 16.04 can not run because requires glibc 2.27 (reduced dependency to 2.14)
 - Fixed: stat(102) returns nil when run from binary instead of 0 (now 0)
-- Fixed: Loading cartridge from commandline fails when path contains "../"
+- Fixed: Loading cartridge from commandline fails when path contains "…/"
 - Fixed: (OSX) Crash when reloading external changes with CTRL-R
 - Fixed: (Windows) Crash when running cart with included code  
 - Fixed: Can not export or include extra cartridges outside of current directory
 - Fixed: Off by 1 when search for line 1 (affected ctrl-b, ctrl-l)
-- Fixed: html template -- mouse cursor showing over canvas (now hidden by default)
+- Fixed: HTML template -- mouse cursor showing over canvas (now hidden by default)
 
 ## v0.1.12
 
 - Added: #include a text file, or a tab from another cartridge
-- Added: Unlimited undo for gfx,map,sfx
+- Added: Unlimited undo for GFX,map,sfx
 - Added: [sfx] snippets: copy and paste sound & music between PICO-8 instances and BBS posts
 - Added: (BBS) sfx snippet player
 - Added: CTRL-G in code editor to repeat search across all tabs
@@ -610,9 +610,9 @@
 - Added: In map editor, non-zero cels that are drawn all black are marked with a single blue dot
 - Changed: all(), foreach() cpu cost is now much cheaper (but still a little more than using a for loop)
 - Changed: cursor() can also set the current color with a third parameter
-- Changed: stat 24..26 return -1 when no music is playing
+- Changed: stat 24…26 return -1 when no music is playing
 - Changed: 3x4 font characters (uppercase in ascii) allowed in code editor (but not pasteable/editable)
-- Changed: time() / t() always means seconds since run (but still updated once per _update() /_update60)
+- Changed: time() / t() always means seconds since run (but still updated once per \_UPDATE() / \_UPDATE60)
 - Changed: line(x1,y1) can be used to draw from the end of the last line
 - Changed: del() returns the item deleted on success
 - Changed: single setting for audio volume (-volume switch, "volume" in config.txt)
@@ -640,7 +640,7 @@
 - Fixed: (code editor) undo markers in unexpected places
 - Fixed: root_path, desktop_path in config.txt doesn't work without trailing slash
 - Fixed: Audio sampling rate is wrong when device/driver doesn't support 22050MHz
-- Fixed: Loading cart with less than 5 pixel rows of gfx does not clear default white cross sprite
+- Fixed: Loading cart with less than 5 pixel rows of GFX does not clear default white cross sprite
 - Fixed: cpu cycle exploit using peek4 with no parameters
 - Fixed: SFX keyboard editing operations (e.g. SPD +/-) sometimes applied to the wrong SFX
 - Fixed: Cursor behaviour when moving between song and sfx view, and when playing music
@@ -665,14 +665,14 @@
 ## v0.1.11g
   
 - Added: CTRL-C to copy contents of commandline
-- Added: stat(100..102) for current breadcrumb label, bbs cart id, and hostname (web)
+- Added: stat(100…102) for current breadcrumb label, bbs cart id, and hostname (web)
 - Added: content_filter in config.txt
 - Added: Cartverse cart id support (not live server-side yet though)
 - Fixed: Tab preview does not show on mouseover
 - Fixed: Can't paste uppercase characters into commandline
 - Fixed: Preprocessor can't handle glyphs in form: "♥.x += 1"
 - Fixed: Unsaved changes sometimes reported when filename is not set
-- Fixed: Pause menu doesn't open inside infinite loop inside _draw
+- Fixed: Pause menu doesn't open inside infinite loop inside \_DRAW
 - Fixed: load() crashes when "parameter string" parameter is not a string
 - Fixed: cstore(),reload() crash when external cart filename is not a string
 - Fixed: printh(str, "@clip") fails for glyph characters in str
@@ -684,24 +684,24 @@
 
 ## v0.1.11e
 
-- Added: stat(30..31) for devkit keyboard input
+- Added: stat(30…31) for devkit keyboard input
 - Added: extcmd("pause") extcmd("reset") extcmd("breadcrumb")
 - Added: lshr(), ceil(), rotl(), rotr(), peek4(), poke4()
-- Added: stat(12..15) to grab the position of the pause menu (x0,y0,y1,y1)
+- Added: stat(12…15) to grab the position of the pause menu (x0,y0,y1,y1)
 - Added: DPAD game controller buttons mapped to LRUD
 - Added: CTRL-click on song navigator to scroll by 4 patterns
 - Added: Can type and paste glyphs in commandline
 - Added: Notification when CTRL-R fails to reload because of unsaved changes
 - Added: Notification when code automatically converted to lower-case
 - Added: INFO() checks for "external changes" (e.g. when using a separate text editor)
-- Added: .p8.png format can be used with cstore() and carts bundled in multicarts
+- Added: .p8.PNG format can be used with cstore() and carts bundled in multicarts
 - Added: Can optionally set fill pattern using colour parameter
 - Changed: Glyphs can be used as variable names
 - Changed: Glyphs stored in clipboard and .p8 format as roughly corresponding unicode
 - Changed: .p8 format skips storing tailing rows of data that match default state
 - Changed/Fixed: shr(x,n) is now equivalent to calling shr(x,1) n times when n >= 32
 - Fixed: Error message and stack trace line numbers 0 or slightly out
-- Fixed: Unclosed block error navigates cursor to __eof__ rather than start of block
+- Fixed: Unclosed block error navigates cursor to \_\_eof\_\_ rather than start of block
 - Fixed: Exported binaries can load carts outside of bundle
 - Fixed: BBS cart loaded from a local cart loses data cstore()ed during previous run
 - Fixed: btn() returns same as btnp()
@@ -713,7 +713,7 @@
 ## v0.1.11d
 
 - Added: t() aliased to time()
-- Fixed: time() always returns 0 when there is no _update function
+- Fixed: time() always returns 0 when there is no \_UPDATE() function
 - Fixed: (raspi) Keyboard stops responding after pressing CTRL-F, CTRL-Z
 - Fixed: (raspi) Double keypresses in sound editor when entering notes
 - Fixed: stat(6) pads parameter string with spaces
@@ -732,13 +732,13 @@
 - Changed: If config.txt is not found, the same directory as the executable is searched
 - Changed: If sdl_controllers.txt exists in the same directory as the executeable, it is processed first
 - Changed: Shorthand if () statements must be written on a single line
-- Fixed: reload() from bundled, non-primary cart in exported html multicart reads only original data
+- Fixed: reload() from bundled, non-primary cart in exported HTML multicart reads only original data
 - Fixed: Exported binaries wrongly observe F7 (capture label)
 - Fixed: Loading carts from earlier versions alters SFX data not intended for audio
 - Fixed: Old version of fill patterns documentation near end of pico8.txt
 - Fixed: 'backed up unsaved changes' message displayed during runtime for cstored() carts
 - Fixed: PICO-8 runs too slowly when in background (new default background_sleep_ms: 20)
-- Fixed: Saving screenshots and videos from exported binaries are named 0_*
+- Fixed: Saving screenshots and videos from exported binaries are named 0\_*
 - Fixed: Compressed size limit warning on save doesn't mention exported carts
 - Fixed: btn(), btnp() don't work in infinite loops
 - Fixed: btnp() timing inconsistent between 30fps / 60fps / during frame-skipping / with no_update
@@ -746,7 +746,7 @@
 
 ## v0.1.11b
 
-- Fixed: Preprocessor bug regressions: "if (..) or", "a.b -= c - d"
+- Fixed: Preprocessor bug regressions: "if (…) or", "a.b -= c - d"
 - Fixed: Crash when pressing menu button on an empty favourites list
 
 ## v0.1.11
@@ -773,9 +773,9 @@
 - Added: Hidden note data is shown in sfx editor when relevant (slide, arps)
 - Added: Warning displayed when unsaved changes backed up
 - Added: Separate animation for downloading vs. loading a cart
-- Added: export -p switch to supply a customized html template
+- Added: export -p switch to supply a customized HTML template
 - Added: Mousewheel when devkit mouse enabled: stat(36) // not supported in web
-- Added: < > to change zoom level in gfx and map editors
+- Added: < > to change zoom level in GFX and map editors
 - Changed: Rebalanced / fixed api cpu costs
 - Changed: Screenshot and gif filenames based on current cart if available
 - Changed: add() returns the added object
@@ -794,7 +794,7 @@
 - Fixed: Crash when loading .p8 files with more than 64k of code
 - Fixed: Indexing of sparse tables fails after removing n/2 elements
 - Fixed: Calling stat() inside an infinite loop crashes
-- Fixed: Resetting cartridge corrupts cartridge data in range 0x5e00..0x5eff
+- Fixed: Resetting cartridge corrupts cartridge data in range 0x5e00…0x5eff
 - Fixed: Can not recover from a cart error caused by glitchy data on resetting
 - Fixed: String->negative number conversion off by 0x0.0001 (-1 --> 0xffff0001)
 - Fixed: Crash when running cart closed to 64k char limit
@@ -822,7 +822,7 @@
   
 ## v0.1.10
 
-- Added: Multi-cart export in html
+- Added: Multi-cart export in HTML
 - Added: Cart reset glitch
 - Added: Demo carts: bounce, sort
 - Added: .p8 format can now store cart labels
@@ -845,9 +845,9 @@
 
 ## v0.1.9b
 
-- Added: Alternative function key mapping: ctrl-6..9 for F6..F9
+- Added: Alternative function key mapping: ctrl-6…9 for F6…F9
 - Added: Alternative glyph entry method: (ctrl-k) to toggle glyph mode
-- Changed: Enter glyphs with shift a..z, but can be disabled in config.txt
+- Changed: Enter glyphs with shift a…z, but can be disabled in config.txt
 - Changed: Increased emscripten ram to 128MB (some carts at risk of running out)
 - Fixed: Crash when window size is tiny or minified
 - Fixed: Crash on toggling fullscreen mode
@@ -869,7 +869,7 @@
 - Added: printh() can optionally write to a file or the host clipboard
 - Added: Editor tool information and tips shown on mouseover
 - Added: Set desktop path with -desktop (screenshots and gifs are saved here)
-- Added: Warning on saving .p8 when compressed code size exceeds .p8.png limit
+- Added: Warning on saving .p8 when compressed code size exceeds .p8.PNG limit
 - Added: Alternative editor colours // config.txt: gui_theme 1
 - Added: Dotted line every 8 rows in song view
 - Added: -screenshot_scale (default: 3) and -gif_scale (default: 2)
@@ -877,20 +877,20 @@
 - Added: CTRL-M to mute/unmute sound
 - Added: HTML5-exported carts support 60fps
 - Added: Timeout switch for splore downloads: -timeout
-- Changed: Glyph characters typed with alt + a..z
+- Changed: Glyph characters typed with alt + a…z
 - Changed: stat(0) does not include allocations waiting to be garbage collected
 - Changed: Unfiltered screen stretching at integer scales by default
 - Changed: Removed -aspect and -scale settings (use draw_rect instead)
 - Fixed: -home has no effect under Windows
 - Fixed: Sometimes frame skipping starts before CPU usage has reached 100%
 - Fixed: Double-speed BTNP() timing in 60fps mode
-- Fixed: Exported HTML fails when _update60 is used instead of_update
+- Fixed: Exported HTML fails when \_UPDATE60 is used instead of \_UPDATE
 - Fixed: Can't copy and paste button glyphs
 - Fixed: Lines containing glyphs do not scroll far enough horizontally
-- Fixed: Loading .p8 renamed as .p8.png from splore freezes
+- Fixed: Loading .p8 renamed as .p8.PNG from splore freezes
 - Fixed: Bucketfill in map doesn't sync to shared memory
 - Fixed: fset fails when de-setting flags
-- Fixed: Syntax error when beginning with the form: IF (..) [OR|AND]\n  
+- Fixed: Syntax error when beginning with the form: IF (…) [OR|AND]\n  
 - Fixed: cls() costs twice as much cpu as it should
 - Fixed: wav file exporter missing some data / writing truncated buffers
 - Fixed: Entering new notes in song view doesn't observe current volume, instrument
@@ -909,7 +909,7 @@
 - Added: Middle mouse button to pan around spritesheet / map
 - Added: Shortcut command for splore: S
 - Added: Pre-installed selection of BBS cart (use INSTALL_GAMES)
-- Added: Warning when saving .p8.png with no label
+- Added: Warning when saving .p8.PNG with no label
 - Added: (OSX) logging to ~/Library/Logs (viewable with Console.app)
 - Added: -pixel_perfect switch (on by default)
 - Added: -draw_rect switch
@@ -925,14 +925,14 @@
 - Fixed: mapdraw() slowdown when drawing bottom half of map
 - Fixed: preprocess changes semantics when += and : operators on same line
 - Fixed: Identifiers starting with underscore counted as extra token
-- Fixed: Saving .png exceeding compressed code limit fails silently
+- Fixed: Saving .PNG exceeding compressed code limit fails silently
 - Fixed: Right-clicking a sprite does not set the currently edited sprite
 - Fixed: (Windows) extra space added to pasted lines
 - Fixed: spr() expensive when drawn with low negative coordinates
 - Fixed: pipe character identical to colon character
 - Fixed: (Raspberry Pi) shift key appends a character when entering text
 - Fixed: Editor mode buttons are still clickable during cart runtime
-- Fixed: When loading a .p8.png file, label is reset and needs to be re-captured
+- Fixed: When loading a .p8.PNG file, label is reset and needs to be re-captured
 - Fixed: export() does not report failure
 - Fixed: mset()'d changes in shared memory not readable via peek() / sget()
 - Fixed: cstore() saving edited code
@@ -948,7 +948,7 @@
 - Fixed: Splore skipping 33rd cart listing after loading more items
 - Fixed: Crash when selecting a local binary file in splore
 - Fixed: Semicolon can't be used as a list or statement separator
-- Fixed: Exported html can not cstore self
+- Fixed: Exported HTML can not cstore self
 
 ## v0.1.6
 
@@ -1002,7 +1002,7 @@
   
 ## v0.1.4
   
-- Added: spritesheet importing and exporting with import("blah.png"), export("blah.png")
+- Added: spritesheet importing and exporting with import("blah.PNG"), export("blah.PNG")
 - Added: sfx exporting with export("blah%d.wav")
 - Added: External cartridge parameter for reload() and cstore()
 - Added: Persistent cartridge data mapped to 0x5e00
@@ -1012,14 +1012,14 @@
 - Changed: code char limit: 64k (was 32k)
 - Changed: local declarations and semicolons not counted as tokens
 - Changed: Pairs of brackets and block delimitations count as one token
-- Changed: Only _update() or_draw() need to exist to enter main loop
+- Changed: Only \_update() or \_draw() need to exist to enter main loop
 - Changed: Allow forward-slash in code editor
 - Changed: info() reports current (last loaded or saved) filename
-- Changed: html5 version compiled with NO_DYNAMIC_EXECUTION
+- Changed: HTML5 version compiled with NO_DYNAMIC_EXECUTION
 - Changed: can only cstore up to 64 different files in one session
 - Changed: load() automatically copies data section of cart to base ram
 - Fixed: Shift-drag-copy sprites -> paste only pastes 1x1
-- Fixed: ".." should count as one token
+- Fixed: "…" should count as one token
 - Fixed: Tracker displaying D instead of .
 - Fixed: Multi-line comments
 - Fixed: Crash on run when code close to char limit
@@ -1032,7 +1032,7 @@
 - Fixed: Joystick not responding when left stick is up to the left
 - Fixed: Alt-F4 saves screenshot before quitting
 - Fixed: Sprite editor mode button doesn't show fullscreen mode
-- Fixed: -sound parameter not working in html5 version
+- Fixed: -sound parameter not working in HTML5 version
   
 ## v0.1.3
 
@@ -1045,12 +1045,12 @@
 
 ## v0.1.2
 
-- Added: html5 cartridge exporter
+- Added: HTML5 cartridge exporter
 - Added: Cartridge save data (64 fixed point numbers)
 - Added: 8-player input
 - Added: Demo carts: COLLIDE and BUTTERFLY
 - Added: Command-line parameters // load cart, -run, settings
-- Added: Alternative function keys (F6..F9 aliased as F1..F4)
+- Added: Alternative function keys (F6…F9 aliased as F1…F4)
 - Added: pairs()
 - Added: printh() for debugging
 - Added: Tab completion for filenames in console
@@ -1062,7 +1062,7 @@
 - Changed: add(),del(),count(),all() no longer store extra fields
 - Changed: removed count() from docs -- now just a legacy function. Use # operator instead.
 - Changed: cursor only blinks while window is active
-- Changed: peek(), poke() and bitwise operations (band()..) have no function call overhead
+- Changed: peek(), poke() and bitwise operations (band()…) have no function call overhead
 - Changed: yellow slightly warmer
 - Changed: No camera snapping after pan in map mode
 - Fixed: sqrt() crashing for 0 or >= 32761
@@ -1088,7 +1088,7 @@
 - Fixed: btnp() unresponsive when skipping frames
 - Fixed: Editing mode is lost when using ctrl-r to run
 - Fixed: Tracker note entry keys mapped, messing up piano-like layout
-- Fixed: Shared gfx/map memory out of sync after some editor operations
+- Fixed: Shared GFX/map memory out of sync after some editor operations
 - Fixed: Alt-gr character entry
 - Fixed: Can map display palette to entries >= 16 using poke()
 - Fixed: Using shift to select in code editor has wrong selection range
@@ -1114,7 +1114,7 @@
 - Added: ALT-click can optionally simulate right click (see config.txt)
 - Added: palt() to control transparency for spr(), sspr()
 - Added: info()
-- Changed: load() tries adding .p8.png, .png if file doesn't exist
+- Changed: load() tries adding .p8.PNG, .PNG if file doesn't exist
 - Changed: Draw operations apply only to selection when active
 - Changed: Move operations (cursors) apply to selection if present
 - Changed: Removed time()
@@ -1136,7 +1136,7 @@
 - Fixed: print() broken for negative y values
 - Fixed: tokenization and keyword highlighting
 - Fixed: sprite properties not copied/pasted
-- Fixed: Only sfx 0..32 could be used as music patterns
+- Fixed: Only sfx 0…32 could be used as music patterns
 - Fixed: Saving and loading a .p8 file adds newline to end of code
 - Fixed: Drag selection to left margin in code editor -> selects all
   
@@ -1144,7 +1144,7 @@
 
 - Added: demo cart: hello.p8 (use install_demos)
 - Added: CTRL-R from anywhere to run cart or restart cart
-- Added: use a,s to select colour in gfx editor
+- Added: use a,s to select colour in GFX editor
 - Added: consistent operation cpu costs
 - Added: btn(), btnp() with no arguments returns bitfield
 - Added: fget(id) returns bitfield of that sprite's flags
@@ -1204,14 +1204,14 @@
 ## v0.0.3
 
 - Added: Palette mapping type 1 (on display)
-- Added: Collections can be initialized with c={1,2,..}
-- Added: holdframe() // used automatically by _draw(), update()
+- Added: Collections can be initialized with c={1,2,…}
+- Added: holdframe() // used automatically by \_draw(), \_update()
 - Added: Sprite selections and operations across selections
 - Added: Map selection and stamp tool
 - Added: Immediate mode screen buffer preserved while switching views
 - Added: Channel mask for music playback
 - Added: Memory mapping for live sound data
-- Added: .png cart format
+- Added: .PNG cart format
 - Added: Sprite navigation by keyboard (-, +)
 - Fixed: Strict 4-channel sound
 - Fixed: Automatic sfx channel selection (channel index: -1)

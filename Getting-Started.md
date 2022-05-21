@@ -34,7 +34,7 @@ After PICO-8 boots, try typing some of these commands followed by enter:
 
 (Note: PICO-8 only displays upper-case characters -- just type normally without capslock!)
 
-You can build up an interactive program by using commands like this in the code editing mode along with two special callback functions @_UPDATE and @_DRAW. For example, the following program allows you to move a circle around with the cursor keys. Press Esc to switch to the code editor and type or copy & paste the following code:
+You can build up an interactive program by using commands like this in the code editing mode along with two special callback functions [_UPDATE()](PICO-8-Program-Structure.md#pico-8-program-structure) and [_DRAW](PICO-8-Program-Structure.md#pico-8-program-structure). For example, the following program allows you to move a circle around with the cursor keys. Press Esc to switch to the code editor and type or copy & paste the following code:
 
 ```lua
 X = 64  Y = 64
@@ -108,7 +108,7 @@ These commands can be used to manage files and directories (folders):
 | ---           | ---                                                                   |
 | LS            | list the current directory                                            |
 | CD BLAH       | change directory                                                      |
-| CD ..         | go up a directory                                                     |
+| CD …         | go up a directory                                                     |
 | CD /          | change back to top directory (on PICO-8's virtual drive)              |
 | MKDIR BLAH    | make a directory                                                      |
 | FOLDER        | open the current directory in the host operating system's file browser|
@@ -177,7 +177,7 @@ If there are changes to both the cart on disk and in the editor, a notification 
 DIDN'T RELOAD; UNSAVED CHANGES
 ```
 
-Alternatively, .lua text files can be modified in a separate editor and then included into the cartridge's code each time it is run using @{#INCLUDE} (in the desired code location):
+Alternatively, .lua text files can be modified in a separate editor and then included into the cartridge's code each time it is run using [\#INCLUDE](PICO-8-Program-Structure.md#include) (in the desired code location):
 
 ``` lua
 #INCLUDE YOURFILE.LUA
@@ -185,7 +185,7 @@ Alternatively, .lua text files can be modified in a separate editor and then inc
 
 ## Backups
 
-When quitting without saving changes, or overwriting an existing file, a backup of the cartridge  is saved to {appdata}/pico-8/backup. An extra copy of the current cartridge can also be saved to the same folder by typing BACKUP.
+When quitting without saving changes, or overwriting an existing file, a backup of the cartridge is saved to {appdata}/pico-8/backup. An extra copy of the current cartridge can also be saved to the same folder by typing BACKUP.
 
 To open the backups folder in the host operating system's file browser, use:
 
@@ -195,7 +195,7 @@ To open the backups folder in the host operating system's file browser, use:
 
 It is then possible to drag and drop files into the PICO-8 window to load them.
 
-From 0.2.4c, periodic backups are also saved every 20 minutes when not idle in the editor, which  means the backups folder will grow by about 1MB every 5 hours. This can be disabled or adjusted in config.txt
+From 0.2.4c, periodic backups are also saved every 20 minutes when not idle in the editor, which means the backups folder will grow by about 1 MB every 5 hours. This can be disabled or adjusted in config.txt
 
 ## Configuration
 
@@ -227,11 +227,11 @@ pico8 [switches] [filename.p8]
 | -width n                  | set the window width|
 | -height n                 | set the window height|
 | -windowed n               | set windowed mode off (0) or on (1)|
-| -volume n                 | set audio volume 0..256|
-| -joystick n               | joystick controls starts at player n (0..7)|
+| -volume n                 | set audio volume 0…256|
+| -joystick n               | joystick controls starts at player n (0…7)|
 | -pixel_perfect n          | 1 for unfiltered screen stretching at integer scales (on by default)|
 | -preblit_scale n          | scale the display by n before blitting to screen (useful with -pixel_perfect 0)|
-| -draw_rect x,y,w,h        | absolute window coordinates and size to draw pico-8's screen|
+| -draw_rect x, y, w, h     | absolute window coordinates and size to draw pico-8's screen|
 | -run filename             | load and run a cartridge|
 | -x filename               | execute a PICO-8 cart headless and then quit (experimental!)|
 | -export param_str         | run EXPORT command in headless mode and exit (see notes under export)|
@@ -242,7 +242,7 @@ pico8 [switches] [filename.p8]
 | -desktop path             | set a location for screenshots and gifs to be saved|
 | -screenshot_scale n       | scale of screenshots.  default: 3 (368x368 pixels)|
 | -gif_scale n              | scale of gif captures. default: 2 (256x256 pixels)|
-| -gif_len n                | set the maximum gif length in seconds (1..120)|
+| -gif_len n                | set the maximum gif length in seconds (1…120)|
 | -gui_theme n              | use 1 for a higher contrast editor colour scheme|
 | -timeout n                | how many seconds to wait before downloads timeout (default: 30)|
 | -software_blit n          | use software blitting mode off (0) or on (1)|
@@ -285,7 +285,7 @@ If you would like the recording to reset every time (to create a non-overlapping
 CONFIG GIF_RESET_MODE 1
 ```
 
-The gif format can not match 30fps exactly, so PICO-8 instead uses the closest match: 33.3fps.
+The GIF format can not match 30fps exactly, so PICO-8 instead uses the closest match: 33.3fps.
 
 If you have trouble saving to the desktop, try configuring an alternative desktop path in config.txt
 
@@ -299,13 +299,13 @@ There are three ways to share carts made in PICO-8:
 
 ## SPLORE
 
-SPLORE is a built-in utility for browsing and organising both local and bbs (online) cartridges. Type `SPLORE [enter]` to launch it, or launch PICO-8 with `-splore`.
+SPLORE is a built-in utility for browsing and organizing both local and bbs (online) cartridges. Type `SPLORE [enter]` to launch it, or launch PICO-8 with `-splore`.
 
 It is possible to control SPLORE entirely with a joystick:
 
 LEFT and RIGHT to navigate lists of cartridges\
 UP AND DOWN to select items in each list\
-X,O or MENU to launch the cartridge
+X, O or MENU to launch the cartridge
 
 While inside a cart, press MENU to favourite a cartridge or exit to splore. If you're using a keyboard, it's also possible to press F to favourite an item while it is selected in the cartridge list view.
 

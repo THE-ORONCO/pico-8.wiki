@@ -2,9 +2,9 @@
 
 PICO-8 has a fixed capacity of 128 8x8 sprites, plus another 128 that overlap with the bottom half of the map data ("shared data"). These 256 sprites are collectively called the sprite sheet, and can be thought of as a 128x128 pixel image.
 
-All of PICO-8's drawing operations are subject to the current draw state. The draw state includes a camera position (for adding an offset to all coordinates), palette mapping  (for recolouring sprites), clipping rectangle, a drawing colour, and a fill pattern.
+All of PICO-8's drawing operations are subject to the current draw state. The draw state includes a camera position (for adding an offset to all coordinates), palette mapping (for recolouring sprites), clipping rectangle, a drawing colour, and a fill pattern.
 
-The draw state is reset each time a program is run, or by calling @RESET().
+The draw state is reset each time a program is run, or by calling [RESET()](API-System.md#reset).
 
 Colour indexes:
 
@@ -57,11 +57,11 @@ Get or set the colour (COL) of a sprite sheet pixel.
 
 Get or set the value (VAL) of sprite N's flag F.
 
-F is the flag index 0..7.
+F is the flag index 0…7.
 
 VAL is TRUE or FALSE.
 
-The initial state of flags 0..7 are settable in the sprite editor, so can be used to create custom sprite attributes. It is also possible to draw only a subset of map tiles by providing a mask in @MAP().
+The initial state of flags 0…7 are settable in the sprite editor, so can be used to create custom sprite attributes. It is also possible to draw only a subset of map tiles by providing a mask in [MAP()](API-Map.md#map).
 
 When F is omitted, all flags are retrieved/set as a single bitfield.
 
@@ -77,7 +77,7 @@ PRINT(FGET(2))       -- 27 (1 | 2 | 8 | 16)
 
 Print a string STR and optionally set the draw colour to COL.
 
-Shortcut: written on a single line, ? can be used to call print without brackets:
+Shortcut: written on a single line, "?" can be used to call print without brackets:
 
 ```lua
 ?"HI"
@@ -89,7 +89,7 @@ When X, Y are not specified, a newline is automatically appended. This can be om
 ?"THE QUICK BROWN FOX\0"
 ```
 
-Additionally, when X, Y are not specified, printing text below 122 causes  the console to scroll. This can be disabled during runtime with POKE(0x5f36,0x40).
+Additionally, when X, Y are not specified, printing text below 122 causes the console to scroll. This can be disabled during runtime with POKE(0x5f36,0x40).
 
 PRINT returns the right-most x position that occurred while printing. This can be used to find out the width of some text by printing it off-screen:
 
@@ -97,7 +97,7 @@ PRINT returns the right-most x position that occurred while printing. This can b
 W = PRINT("HOGE", 0, -20) -- returns 16
 ```
 
-See [@{Appendix A}](#appendix-a-p8scii-control-codes) (P8SCII) for information about control codes and custom fonts.
+See [Appendix A](#appendix-a-p8scii-control-codes) (P8SCII) for information about control codes and custom fonts.
 
 ## CURSOR(X, Y, [COL])
 
@@ -123,14 +123,14 @@ CAMERA() to reset
 
 ## CIRCFILL(X, Y, R, [COL])
 
-Draw a circle or filled circle at x,y with radius r\
+Draw a circle or filled circle at x, y with radius r\
 If r is negative, the circle is not drawn
 
 ## OVAL(X0, Y0, X1, Y1, [COL])
 
 ## OVALFILL(X0, Y0, X1, Y1, [COL])
 
-Draw an oval that is symmetrical in x and y (an ellipse), with the given bounding     rectangle.
+Draw an oval that is symmetrical in x and y (an ellipse), with the given bounding rectangle.
 
 ## LINE(X0, Y0, [X1, Y1, [COL]])
 
@@ -161,9 +161,9 @@ PAL() swaps colour c0 for c1 for one of three palette re-mappings (p defaults to
     The display palette re-maps the whole screen when it is displayed at the end of a frame. For example, if you boot PICO-8 and then type PAL(6,14,1), you can see all of the gray (colour 6) text immediate change to pink (colour 14) even though it has already been drawn. This is useful for screen-wide effects such as fading in/out.
 
 2. Secondary Palette
-    Used by @FILLP() for drawing sprites. This provides a mapping from a single 4-bit colour index to two 4-bit colour indexes.
+    Used by [FILLP()](#fillpp) for drawing sprites. This provides a mapping from a single 4-bit colour index to two 4-bit colour indexes.
 
-PAL()  resets all palettes to system defaults (including transparency values) PAL(P) resets a particular palette (0..2) to system defaults
+PAL() resets all palettes to system defaults (including transparency values) PAL(P) resets a particular palette (0…2) to system defaults
 
 ## PAL(TBL, [P])
 
@@ -185,7 +185,7 @@ Because table indexes start at 1, colour 0 is given at the end in this case.
 PALT(C, [T])
 ```
 
-Set transparency for colour index to T (boolean) Transparency is observed by @SPR(), @SSPR(), @MAP() AND @TLINE()
+Set transparency for colour index to T (boolean) Transparency is observed by [SPR()](API-Graphics.md#sprn-x-y-w-h-flipx-flipy), [SSPR()](API-Graphics.md#ssprsx-sy-sw-sh-dx-dy-dw-dh-flipx-flipy), [MAP()](API-Map.md#map) and [TLINE()](API-Map.md#tlinex0-y0-x1-y1-mx-my-mdx-mdy-layers)
 
 ```lua
 PALT(8, TRUE) -- RED PIXELS NOT DRAWN IN SUBSEQUENT SPRITE/TLINE DRAW CALLS
@@ -200,23 +200,32 @@ PALT(0B1100000000000000)
 
 ## SPR(N, X, Y, [W, H], [FLIP_X], [FLIP_Y])
 
-Draw sprite N (0..255) at position X,Y\
+Draw sprite N (0…255) at position X, Y\
 W (width) and H (height) are 1, 1 by default and specify how many sprites wide to blit.\
-Colour 0 drawn as transparent by default (see @PALT())\
+Colour 0 drawn as transparent by default (see [PALT()](#paltbl-p))\
 When FLIP_X is TRUE, flip horizontally.\
 When FLIP_Y is TRUE, flip vertically.
 
 ## SSPR(SX, SY, SW, SH, DX, DY, [DW, DH], [FLIP_X], [FLIP_Y]]
 
-Stretch an rectangle of the sprite sheet (sx, sy, sw, sh) to a destination rectangle on the screen (sx, sy, dw, dh). In both cases, the x and y values are coordinates (in pixels) of the rectangle's top left corner, with a width of w, h.\
-Colour 0 drawn as transparent by default (see @PALT())\
+Stretch a rectangle of the sprite sheet (sx, sy, sw, sh) to a destination rectangle on the screen (sx, sy, dw, dh). In both cases, the x and y values are coordinates (in pixels) of the rectangle's top left corner, with a width of w, h.\
+Colour 0 drawn as transparent by default (see [PALT()](#paltbl-p))\
 dw, dh defaults to sw, sh\
 When FLIP_X is TRUE, flip horizontally.\
 When FLIP_Y is TRUE, flip vertically.
 
 ## FILLP(P)
 
-The PICO-8 fill pattern is a 4x4 2-colour tiled pattern observed by: @CIRC() @CIRCFILL() @RECT() @RECTFILL() @OVAL() @OVALFILL() @PSET() @LINE()
+The PICO-8 fill pattern is a 4x4 2-colour tiled pattern observed by:
+
+- [CIRC()](#circx-y-r-col)
+- [CIRCFILL()](#circfillx-y-r-col)
+- [RECT()](#rectx0-y0-x1-y1-col)
+- [RECTFILL()](#rectfillx0-y0-x1-y1-col)
+- [OVAL()](#ovalx0-y0-x1-y1-col)
+- [OVALFILL()](#ovalfillx0-y0-x1-y1-col)
+- [PSET()](#psetx-y-col)
+- [LINE()](#linex0-y0-x1-y1-col)
 
 P is a bitfield in reading order starting from the highest bit. To calculate the value of P for a desired pattern, add the bit values together:
 

@@ -143,7 +143,7 @@ PLAYER.X = 2 -- is equivalent to PLAYER["X"]
 PLAYER.Y = 3
 ```
 
-See the @{Table_Functions} section for more details.
+See the [Table Functions](API-Table-Functions.md) section for more details.
 
 ## PICO-8 Shorthand
 

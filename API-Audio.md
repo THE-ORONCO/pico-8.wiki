@@ -43,4 +43,4 @@ CHANNEL_MASK specifies which channels to reserve for music only. For example, to
 MUSIC(0, NIL, 7) -- 1 | 2 | 4
 ```
 
-Reserved channels can still be used to play sound effects on, but only when that channel index is explicitly requested by @SFX().
+Reserved channels can still be used to play sound effects on, but only when that channel index is explicitly requested by [SFX()](#sfxn-channel-offset-length).

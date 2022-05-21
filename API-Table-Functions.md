@@ -36,7 +36,7 @@ PRINT(A[3])       -- 12
 
 ## DELI(TBL, [I])
 
-Like @DEL(), but remove the item from table TBL at index I When I is not given, the last element of the table is removed and returned.
+Like [DEL()](#deltbl-val), but remove the item from table TBL at index I When I is not given, the last element of the table is removed and returned.
 
 ## COUNT(TBL, [VAL])
 
@@ -64,7 +64,7 @@ FOREACH({1,2,3}, PRINT)
 
 ## PAIRS(TBL)
 
-Used in FOR loops to iterate over table TBL, providing both the key and value for each item. Unlike @ALL(), PAIRS() iterates over every item regardless of indexing scheme. Order is not guaranteed.
+Used in FOR loops to iterate over table TBL, providing both the key and value for each item. Unlike [ALL()](#alltbl), [PAIRS()](#pairstbl) iterates over every item regardless of indexing scheme. Order is not guaranteed.
 
 ```lua
 T = {["HELLO"]=3, [10]="BLAH"}

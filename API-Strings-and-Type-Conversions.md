@@ -81,14 +81,14 @@ When
 
 ```lua
 CHR(64)                    -- "@"
-CHR(104,101,108,108,111)   -- "@"
+CHR(104,101,108,108,111)   -- "HELLO"
 ```
 
 ## ORD(STR, [INDEX], [NUM_RESULTS])
 
-Convert one or more characters from string STR to their ordinal (0..255) character codes.
+Convert one or more characters from string STR to their ordinal (0…255) character codes.
 
-Use the INDEX parameter to specify which character in the string to use. When INDEX is out of range or str is not a string, ORD returns nil.
+Use the INDEX parameter to specify which character in the string to use. When INDEX is out of range or STR is not a string, ORD returns nil.
 
 When NUM_RESULTS is given, ORD returns multiple values starting from INDEX.
 
@@ -100,7 +100,7 @@ ORD("123",2,3)   -- 50,51,52
 
 ## SUB(STR, POS0, [POS1])
 
-Grab a substring from string str, from pos0 up to and including pos1. When POS1 is not specified, the remainder of the string is returned. When POS1 is specified, but not a number, a single character at POS0 is returned.
+Grab a substring from string STR, from pos0 up to and including pos1. When POS1 is not specified, the remainder of the string is returned. When POS1 is specified, but not a number, a single character at POS0 is returned.
 
 ```lua
 S = "THE QUICK BROWN FOX"
@@ -121,7 +121,7 @@ SPLIT("1,,2,")               -- {1,"",2,""}
 
 ## TYPE(VAL)
 
-Returns the type of val as a string.
+Returns the type of VAL as a string.
 
 ```lua
 > PRINT(TYPE(3))

@@ -56,9 +56,9 @@ Hold SHIFT to snap to circle, square, or low-integer-ratio line.
 
 ## Sprite Flags
 
-The 8 coloured circles are sprite flags for the current sprite. These have no particular meaning, but can be accessed using the @FGET() / @FSET() functions. They are indexed from 0 starting from the left.
+The 8 coloured circles are sprite flags for the current sprite. These have no particular meaning, but can be accessed using the [FGET()](API-Graphics.md#fgetn-f) / [FSET()](API-Graphics.md#fsetn-f-val) functions. They are indexed from 0 starting from the left.
 
-See [@FSET()](#fsetn-f-val) for more information.
+See [FSET()](API-Graphics.md#fsetn-f-val) for more information.
 
 ## Loading .png files into the sprite sheet
 

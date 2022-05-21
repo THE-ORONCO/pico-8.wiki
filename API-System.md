@@ -17,7 +17,7 @@ When loading from a running cartridge, the loaded cartridge is immediately run w
 Filenames that start with '#' are taken to be a BBS cart id, that is immediately downloaded and run:
 
 ```bash
-> LOAD("#MYGAME_LEVEL2", "BACK TO MAP", "LIVES="..LIVES)
+> LOAD("#MYGAME_LEVEL2", "BACK TO MAP", "LIVES="…LIVES)
 ```
 
 If the id is the cart's parent post, or a revision number is not specified, then the latest version is fetched. BBS carts can be loaded from other BBS carts or local carts, but not from  exported carts.
@@ -78,7 +78,7 @@ Also displayed:
 
 ## FLIP()
 
-Flip the back buffer to screen and wait for next frame. This call is not needed when there is a @_DRAW() or @_UPDATE() callback defined, as the flip is performed automatically. But when using a custom main loop, a call to FLIP is normally needed:
+Flip the back buffer to screen and wait for next frame. This call is not needed when there is a [_DRAW()](PICO-8-Program-Structure.md#pico-8-program-structure) or [_UPDATE()](PICO-8-Program-Structure.md#pico-8-program-structure) callback defined, as the flip is performed automatically. But when using a custom main loop, a call to FLIP is normally needed:
 
 ```lua
 ::_::
@@ -92,7 +92,7 @@ END
 FLIP()GOTO _
 ```
 
-If your program does not call FLIP before a frame is up, and a @_DRAW() callback is not in progress, the current contents of the back buffer are copied to screen.
+If your program does not call FLIP before a frame is up, and a [_DRAW()](PICO-8-Program-Structure.md#pico-8-program-structure) callback is not in progress, the current contents of the back buffer are copied to screen.
 
 ## PRINTH(STR, [FILENAME], [OVERWRITE], [SAVE_TO_DESKTOP])
 
@@ -114,7 +114,7 @@ Use stat(4) to read the clipboard, but the contents of the clipboard are only av
 
 Returns the number of seconds elapsed since the cartridge was run.
 
-This is not the real-world time, but is calculated by counting the number of times _UPDATE or @_UPDATE60 is called. Multiple calls of TIME() from the same frame return the same result.
+This is not the real-world time, but is calculated by counting the number of times [_DRAW()](PICO-8-Program-Structure.md#pico-8-program-structure) or [_DRAW()](PICO-8-Program-Structure.md#update60) is called. Multiple calls of TIME() from the same frame return the same result.
 
 ## STAT(X)
 
@@ -122,19 +122,19 @@ Get system status where X is:
 
 | status no.| description   |
 | ---       | ---           |
-| 0         | Memory usage (0..2048)|
+| 0         | Memory usage (0…2048)|
 | 1         | CPU used since last flip (1.0 == 100% CPU)|
 | 4         | Clipboard contents (after user has pressed CTRL-V)|
 | 6         | Parameter string|
 | 7         | Current framerate   |
-| 46..49    | Index of currently playing SFX on channels 0..3|
-| 50..53    | Note number (0..31) on channel 0..3|
+| 46…49    | Index of currently playing SFX on channels 0…3|
+| 50…53    | Note number (0…31) on channel 0…3|
 | 54        | Currently playing pattern index|
 | 55        | Total patterns played|
 | 56        | Ticks played on current pattern|
 | 57        | (Boolean) TRUE when music is playing|
-| 80..85    | UTC time: year, month, day, hour, minute, second|
-| 90..95    | Local time|
+| 80…85    | UTC time: year, month, day, hour, minute, second|
+| 90…95    | Local time|
 | 100       | Current breadcrumb label, or nil|
 | 110       | Returns true when in frame-by-frame mode|
 
@@ -158,7 +158,7 @@ Special system command, where CMD_STR is a string:
 | "audio_end"   | save recorded audio to desktop (no supported from web)|
 | "shutdown"    | quit cartridge (from exported binary)|
 | "folder"      | open current working folder on the host operating system|
-| "set_filename"| set the filename for screenshots / gifs / audio recordings|
+| "set_filename"| set the filename for screenshots / GIFs / audio recordings|
 | "set_title"   | set the host window title|
 
 Some commands have optional number parameters:
@@ -168,7 +168,7 @@ Some commands have optional number parameters:
 
 ### Recording GIFs
 
-EXTCMD("REC"), EXTCMD("VIDEO") is the same as using ctrl-8, ctrl-9 and saves a gif to the desktop using the current GIF_SCALE setting (use CONFIG GIF_SCALE to change).
+EXTCMD("REC"), EXTCMD("VIDEO") is the same as using ctrl-8, ctrl-9 and saves a GIF to the desktop using the current GIF_SCALE setting (use CONFIG GIF_SCALE to change).
 
 The two additional parameters can be used to override these defaults:
 
@@ -179,10 +179,10 @@ EXTCMD("VIDEO", 0, 1) -- DEFAULT SCALING, SAVE TO USER DATA FOLDER
 
 The user data folder can be opened with EXTCMD("FOLDER") and defaults to the same path as the cartridge, or {pico-8 appdata}/appdata/appname for exported binaries.
 
-Due to the nature of the gif format, all gifs are recorded at 33.3fps, and frames produced by PICO-8 are skipped or duplicated in the gif to match roughly what the user is seeing. To record exactly one frame each time @FLIP() is called, regardless of the runtime framerate or how long it took to generate the frame, use:
+Due to the nature of the GIF format, all GIFs are recorded at 33.3fps, and frames produced by PICO-8 are skipped or duplicated in the GIF to match roughly what the user is seeing. To record exactly one frame each time [FLIP()](API-System.md#flip) is called, regardless of the runtime framerate or how long it took to generate the frame, use:
 
 ```lua
 EXTCMD("REC_FRAMES")
 ```
 
-The default filename for gifs (and screenshots, audio) is foo_%d, where foo is the name of the cartridge, and %d is a number starting at 0 and automatically incremented until a file of that name does not exist. Use EXTCMD("SET_FILENAME","FOO") to override that default. If the custom filename includes "%d", then the auto- incrementing number behaviour is used, but otherwise files are written even if  there is an existing file with the same name.
+The default filename for GIFs (and screenshots, audio) is foo_%d, where foo is the name of the cartridge, and %d is a number starting at 0 and automatically incremented until a file of that name does not exist. Use EXTCMD("SET_FILENAME","FOO") to override that default. If the custom filename includes "%d", then the auto- incrementing number behaviour is used, but otherwise files are written even if there is an existing file with the same name.
